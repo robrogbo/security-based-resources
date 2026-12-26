@@ -1,0 +1,6 @@
+model,prep ms/window,predict ms/window,total ms/window,size KB,parameters
+Random forest,0.095,0.022,0.117,3064.671,0
+1D-CNN,0.106,0.086,0.192,148.976,36290
+"GNN, chain graph",0.315,0.219,0.534,153.661,35650
+"GNN, ctg graph",0.624,0.211,0.835,153.661,35650
+"GNN, msg graph",0.137,0.056,0.192,150.411,34818

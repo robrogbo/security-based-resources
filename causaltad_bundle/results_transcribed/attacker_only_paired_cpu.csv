@@ -1,0 +1,21 @@
+A,B,perturbation,metric,mean_diff,ci_lo,ci_hi,runs_A_better_of_9,tools_A_better_of_3
+chain_q,chain,all three,share detected,0.201,0.086,0.325,8,3
+ctg_q,ctg,all three,share detected,0.149,0.012,0.289,7,3
+ctg,chain,all three,share detected,0.052,-0.086,0.202,5,2
+ctg_q,chain_q,all three,share detected,-0.001,-0.128,0.129,4,1
+RF,CNN1D,all three,share detected,0.131,0.023,0.238,7,3
+chain_q,CNN1D,all three,share detected,0.157,0.020,0.292,7,3
+ctg_q,CNN1D,all three,share detected,0.157,-0.011,0.311,7,2
+msg,CNN1D,all three,share detected,0.123,-0.053,0.297,6,2
+msg,RF,all three,share detected,-0.007,-0.190,0.202,3,1
+ctg_q,RF,all three,share detected,0.026,-0.139,0.195,5,1
+chain_q,chain,all three,AUC,0.101,-0.001,0.210,6,3
+ctg_q,ctg,all three,AUC,0.125,0.027,0.222,8,3
+ctg,chain,all three,AUC,0.014,-0.091,0.128,4,1
+ctg_q,chain_q,all three,AUC,0.038,-0.003,0.081,6,3
+RF,CNN1D,all three,AUC,0.148,0.078,0.236,9,3
+chain_q,CNN1D,all three,AUC,0.062,-0.048,0.178,7,2
+ctg_q,CNN1D,all three,AUC,0.100,-0.005,0.194,8,3
+msg,CNN1D,all three,AUC,0.102,0.006,0.215,7,2
+msg,RF,all three,AUC,-0.046,-0.106,0.008,3,1
+ctg_q,RF,all three,AUC,-0.048,-0.129,0.003,3,0

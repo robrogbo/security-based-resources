@@ -1,0 +1,7 @@
+unseen tool,model,detected clean,"detected, fixed perturbation","detected, adaptive"
+dns2tcp,RF,0.057,0.127,0.000
+dns2tcp,CNN1D,0.913,0.200,0.053
+dnscat2,RF,0.980,0.937,0.580
+dnscat2,CNN1D,0.997,0.570,0.297
+iodine,RF,0.593,0.433,0.140
+iodine,CNN1D,0.773,0.253,0.097

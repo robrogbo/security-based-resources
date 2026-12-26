@@ -1,0 +1,7 @@
+method,1,5,10,20
+random encoder,0.767,0.882,0.896,0.907
+SSL pretrained,0.793,0.886,0.901,0.916
+supervised,0.862,0.943,0.947,0.951
+"supervised, 14 epochs",0.871,0.942,0.956,0.958
+SSL + supervised,0.925,0.967,0.975,0.977
+RF on support,0.811,0.916,0.94,0.953

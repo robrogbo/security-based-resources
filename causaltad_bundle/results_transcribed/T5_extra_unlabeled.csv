@@ -1,0 +1,5 @@
+method,1,5,20
+"supervised, 14 epochs",0.958,0.986,0.987
+SSL + supervised,0.988,0.996,0.997
+SSL(+benign2) + supervised,0.984,0.995,0.995
+SSL(+target unlabeled) + supervised,0.97,0.994,0.996
