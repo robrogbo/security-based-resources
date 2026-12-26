@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,multirow,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{listings}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,breakatwhitespace=false,columns=fullflexible,
+        frame=single,framerule=0.2pt,xleftmargin=0pt,showstringspaces=false,keepspaces=true}
+\setlist[itemize]{itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{itemsep=1pt,topsep=2pt}
+
+% To submit to an Elsevier journal replace the class by elsarticle and move the author block accordingly.
+
+\title{Interpretable Action Justification for Security Agents:\\ A Verification Approach using Chain-of-Verification}
+\author{%
+  Robert Agboyi, Benjamin Appiah, Makafui [SURNAME], Rosemary Agboyi\\[4pt]
+  {\small Dept.\ of Computer Science, Ho Technical University, Ho, Ghana}\\
+  {\small Dept.\ of Multidisciplinary Engineering, Texas A\&M University, Austin, USA}\\
+  {\small School of Information Studies, McGill University, Montreal, Canada}\\
+  {\small Dept.\ of Computer Science, University of Ghana, Accra, Ghana}}
+% TODO: map each author to an affiliation (superscripts) and confirm the full name of the third author.
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Automated security agents block addresses, quarantine hosts and enforce firewall rules, yet operators rarely see why an action was taken,
+and an explanation written by a language model can be fluent and wrong. We present CoVE-Sec, a pipeline that treats an LLM as an untrusted
+proposer and attaches a checkable certificate to every automated action. Adapting Chain-of-Verification to security, each fact behind a decision is
+checked in an isolated, least-context prompt; facts are reconciled with deterministic extractors; and the action is derived by a rule library and
+certified by a three-stage verifier (grounding, rule library, and an SMT derivation check with Z3). Explanations are rendered from the certified proof,
+and the system abstains with an explicit ``no formal proof'' alert when no rule applies or the LLM and the extractor disagree.
+On 250 synthetic events from 20 scenario kinds, about half adversarial, an LLM that decides directly with the full policy in its prompt made unsafe or false-block
+decisions in 21.6\% (Qwen2.5-7B) and 30.8\% (Llama-3.1-8B) of events. Using the LLM only to extract facts for a rule engine lowered unsafe decisions to 10.0\% and 3.6\%.
+CoVE-Sec made none in 250 events for either model (95\% upper bound 1.5\%), at the price of abstaining on 12.4\% and 8.8\%. A solver alone certifies derivations built
+on hallucinated facts, and the three stages together caught every injected fault; joint verification raised Llama's wrong-fact rate from 0.8\% to 17.4\%.
+On real traffic (CSE-CIC-IDS2018), rules induced from flow statistics and wrapped in the same verifier block 79\% of attack flows with a proof and let 0.1\% through
+on a prevalence-realistic sample, against 26\% and 4.8\% for hand-written rules, although the induced rules lean on dataset-specific features and pass about half of
+infiltration flows. We release the code, scenario generator, per-event records and logs.
+\end{abstract}
+
+\noindent\textbf{Keywords:} security automation; LLM agents; chain-of-verification; formal verification; SMT; explainability; prompt injection; intrusion detection
+
+\input{sections/01_introduction}
+\input{sections/02_related}
+\input{sections/03_method}
+\input{sections/04_setup}
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/07_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/08_appendix}
+\end{document}

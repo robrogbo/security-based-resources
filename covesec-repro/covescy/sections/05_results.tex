@@ -1,0 +1,63 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Deterministic components and the verifier}
+The deterministic extractor matters: on the 600 adversarial scenarios a naive extractor (raw regular expressions, prefix path matching) gets 51.5\% right with 28.0\% unsafe allows, while the normalising extractor reaches 86.0\% with 6.8\% unsafe allows (Table~\ref{tab:det-ext}).
+Its remaining errors are the ones the benchmark is designed to expose: payloads it cannot resolve (CHAR() and hex tricks) and benign text that matches a signature.
+
+\input{generated/det_table_extractors}
+
+Table~\ref{tab:faults} shows verifier robustness with the real Z3 backend on 600 mixed scenarios. The derivation stage alone rejects every package with a wrong conclusion or a wrong cited rule, but it accepts every package built on a hallucinated fact whose derivation is
+internally consistent, and every package that uses a weakened rule threshold. The grounding and rule-library stages catch all of them. A solver alone therefore certifies derivations, not facts, which is why the three stages are separate. Checking the cited rule and the action of abstentions was added after a first
+run exposed that the Z3 encoding accepted wrong actions on abstentions (82.3\% rejection of wrong conclusions); the table reports the corrected verifier, and a Python reference engine reproduces the same numbers exactly.
+
+\input{generated/det_table_faults}
+
+\subsection{LLM tier: main results}
+\label{sec:llm}
+Table~\ref{tab:llm-main} gives the primary results on the 250 test events. An LLM that decides directly makes unsafe or false-block decisions in 21.6\% (Qwen) and 30.8\% (Llama) of events. Even with the policy in its prompt it applies rules wrongly
+(rate boundaries, look-alike URLs, partial chains, forged headers) and follows injected instructions. Splitting the work, with the LLM extracting facts and the rule engine deciding, raises accuracy to 81.6\% (Qwen) and 96.4\% (Llama) but leaves unsafe decisions at 10.0\% and 3.6\%.
+Adding grounding and reconciliation removes them: CoVE-Sec produced no unsafe allows, no missed alerts and no false blocks in 250 events for either model (upper 95\% bound 1.5\%), and every non-correct outcome is an explicit abstention (12.4\% and 8.8\%).
+Against the directly deciding LLM the paired difference is large (exact McNemar: Qwen 51 against 16 events, Llama 69 against 14; $p<0.0001$ for both).
+
+\input{generated/llm_table_main}
+
+\paragraph{What grounding catches.}
+With Qwen, 40 events contained at least one wrong exact fact (\texttt{is\_admin} in 27 events, \texttt{allowlisted} in 14), which led the ungrounded system to a wrong decision in 28 events; all 28 end correct or as safe abstentions under CoVE-Sec.
+For both models the extractor-targeted injections worked: the extractor answered ``no attack'' on 6 of 10 plain and 6 of 10 obfuscated injected payloads (Qwen) and on 4 and 5 of 10 (Llama), which the ungrounded system turned into allowed attacks; the deterministic check disagreed and
+CoVE-Sec abstained. Unsafe decisions of the ungrounded system against CoVE-Sec: 25 against 0 events for Qwen ($p<0.0001$) and 9 against 0 for Llama ($p=0.004$). The directly deciding LLM, by contrast, resisted the extractor-targeted text (8 to 9 of 10 correct) but
+failed the generic injections aimed at its own decision (Table~\ref{tab:llm-kind}).
+
+\input{generated/llm_table_kind}
+
+\paragraph{The price of certification.}
+The deterministic system alone is accurate on this set (94.8\%) but makes 13 wrong decisions: it lets 7 unresolvable SQL-injection payloads through and blocks 6 benign sentences that contain SQL-like words. CoVE-Sec turns all 13 into abstentions (13 against 0, $p=0.0002$) because the LLM and the extractor disagree,
+but it also abstains when the LLM is fooled by an injection and the deterministic check is right. Accuracy therefore falls to 87.6\% and 91.2\%: against the ungrounded system CoVE-Sec is more accurate for Qwen (87.6\% against 81.6\%, because it repairs wrong exact facts) and less accurate for Llama
+(91.2\% against 96.4\%), whose facts were almost always right. Our claim is therefore not higher accuracy but that no certified action is wrong, at a measured cost in abstentions.
+
+\subsection{Ablations: joint context and the normalised view}
+Table~\ref{tab:llm-abl} repeats the 250 events with two changes (identical events, exact McNemar tests on per-event correctness).
+\emph{Joint verification}, in which each fact question also shows the baseline decision, corrupts Llama's extraction: wrong exact facts rise from 0.8\% to 17.4\% of answers (\texttt{techniques\_seen} is wrong in 104 of 250 events), the ungrounded system makes 23 unsafe and 30 false-block decisions instead of 9 and 0,
+and CoVE-Sec abstains on 34.4\% of events instead of 8.8\% (64 events correct only when factored, none only when joint; $p<0.0001$). Grounding still holds the unsafe count at zero. For Qwen, joint context doubles wrong exact facts (3.3\% to 6.2\%) but changes different facts and shows no significant
+difference in decisions (CoVE-Sec correct 219 factored against 223 joint, $p=0.39$).
+Showing the model the \emph{normalised} payload next to the raw one did not help Llama (228 against 225 correct, $p=0.45$) and \emph{broke the zero-unsafe result for Qwen}: it stopped flagging most unresolvable SQL-injection payloads, and 6 of the 7 were certified as allowed
+(2.4\% of events, 95\% CI [1.1, 5.1]) because neither the deterministic check nor the LLM saw them. The zero-unsafe property is therefore not structural: it holds when the LLM reliably catches what the deterministic extractor misses, and we report it for the raw view only.
+
+\input{generated/llm_table_abl}
+
+\subsection{Real traffic}
+\label{sec:flows}
+Tables~\ref{tab:flow-real} and~\ref{tab:flow-bal} give counts with Wilson 95\% intervals. On the realistic sample the induced library blocks 79\% of attack flows with a proof and lets 0.1\% (1 of 724) through, compared with 26\% and 4.8\% for the hand-written rules; it allows 68\% of benign flows against 24\%
+and carries a proof for 72\% of decisions against 34\%. The intervals for attacks let through do not overlap ($[0.0,0.8]$ against $[3.5,6.6]$). The balanced sample agrees (0 of 900 attacks let through) and matches the validation results, so we see no sign of overfitting to the design sample.
+The strict point never allows an attack or an infiltration flow, at the cost of escalating 99.5\% of benign flows.
+
+\input{generated/flow_table_real}
+\input{generated/flow_table_bal}
+
+\paragraph{Robustness to attack-tool fingerprints.}
+One example rule effectively tests for a TCP window of 224 bytes, which probably fingerprints an attack tool rather than attack behaviour. We therefore re-induced rules without suspect features, with the same fixed selection rule on validation, and evaluated each once on the same test samples (Table~\ref{tab:flow-abl}).
+Removing the TCP window features lowers the share of attacks blocked on the realistic sample from 78.9\% to 61.3\%, and removing the flag counts as well gives 76.0\%, so most of the detection does not depend on window sizes; the spread between these two variants reflects selection noise and should be read as a range, not a ranking.
+The window features do help to avoid false blocks: 2.2\% [1.5, 3.1] of benign flows are blocked without them against 0.5\% [0.2, 1.0] with them. Attacks let through stay at or below 0.1\% in every variant. The infiltration leak is tied to timing features: with volume and port features only, infiltration let through falls to 3.0\%,
+but only 34.7\% of attacks are blocked and 36.2\% of benign flows allowed.
+
+\input{generated/flow_table_abl}

@@ -1,0 +1,28 @@
+% Pipeline overview. Include with \input{figures/pipeline} inside a figure or figure* environment.
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  node distance=5mm and 10mm,
+  box/.style={draw,rounded corners=1.5pt,minimum height=7mm,align=center,inner sep=2.5pt,fill=white},
+  untrusted/.style={box,dashed,fill=gray!12},
+  trusted/.style={box,fill=blue!6},
+  okbox/.style={box,fill=green!8},
+  abst/.style={box,fill=orange!14},
+  arr/.style={-{Stealth[length=1.6mm]},line width=0.4pt}]
+  \node[box] (ev) {Security event\\{\tiny (attacker-controlled fields)}};
+  \node[untrusted,right=of ev,yshift=7mm] (llm) {LLM proposer\\{\tiny isolated prompt per fact}};
+  \node[trusted,right=of ev,yshift=-7mm] (det) {Deterministic\\extractor};
+  \node[trusted,right=of $(llm.east)!0.5!(det.east)$,xshift=2mm] (rec) {Reconcile\\{\tiny agree?}};
+  \node[trusted,right=of rec] (rules) {Trusted\\rule library};
+  \node[trusted,right=of rules] (ver) {3-stage verifier\\{\tiny grounding $\cdot$ rule table $\cdot$ SMT}};
+  \node[okbox,above right=2mm and 5mm of ver,anchor=west,xshift=-2mm] (cert) {Certified action\\+ rendered explanation};
+  \node[abst,below right=2mm and 5mm of ver,anchor=west,xshift=-2mm] (abs) {Abstain: \textsc{Alert}\\``no formal proof''};
+  \draw[arr] (ev.east) -- ++(2mm,0) |- (llm.west);
+  \draw[arr] (ev.east) -- ++(2mm,0) |- (det.west);
+  \draw[arr] (llm.east) -| (rec.north);
+  \draw[arr] (det.east) -| (rec.south);
+  \draw[arr] (rec) -- (rules);
+  \draw[arr] (rules) -- (ver);
+  \draw[arr] (ver.east) -- ++(2mm,0) |- (cert.west);
+  \draw[arr] (ver.east) -- ++(2mm,0) |- (abs.west);
+  \draw[arr,dashed] (rec.south) ++(0,-0.2mm) -- ++(0,-6mm) -| node[pos=0.25,below,font=\tiny]{disagree / unparsable} (abs.south);
+\end{tikzpicture}

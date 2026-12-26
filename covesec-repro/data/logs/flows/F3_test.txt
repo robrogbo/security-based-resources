@@ -1,0 +1,215 @@
+
+===== 2026-11-27 23:56:22 =====
+loaded cached flow table: 292720 rows
+tree rebuild reproduces the selected library: True
+selected library: 8 rules, 1 ALLOW | strict library: 7 rules, 0 ALLOW
+
+========== BALANCED test n = 1100 | class priors: {'BLOCK': 0.818, 'ALLOW': 0.091, 'ALERT': 0.091}
+
+Flow tier  n=1100
+  system                       correct  unsafe_allow  missed_alert   false_block     escalated  safe_abstain
+  hand_rules                     0.466         0.016         0.006         0.000         0.180         0.331
+  verification status: {'certified': 653, 'no_proof_abstain': 447}
+  benign flows not allowed (alert burden): 80/100 = 0.80
+  per attack group:
+    benign         n=100 correct=0.20  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.09  safe_abstain=0.71
+    botnet         n=100 correct=0.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=1.00
+    bruteforce     n=200 correct=1.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.00
+    dos            n=600 correct=0.33  unsafe_allow=0.03  missed_alert=0.00  false_block=0.00  escalated=0.32  safe_abstain=0.32
+    infiltration   n=100 correct=0.93  unsafe_allow=0.00  missed_alert=0.07  false_block=0.00  escalated=0.00  safe_abstain=0.00
+  per RAW label - shows exactly which attack families fail:
+    Benign                     n=100 correct=20   unsafe_allow=0    missed_alert=0    false_block=0    escalated=9    safe_abstain=71 
+    Bot                        n=100 correct=0    unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=100
+    DDOS attack-HOIC           n=100 correct=0    unsafe_allow=1    missed_alert=0    false_block=0    escalated=0    safe_abstain=99 
+    DDOS attack-LOIC-UDP       n=100 correct=100  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DoS attacks-GoldenEye      n=100 correct=0    unsafe_allow=4    missed_alert=0    false_block=0    escalated=93   safe_abstain=3  
+    DoS attacks-Hulk           n=100 correct=0    unsafe_allow=13   missed_alert=0    false_block=0    escalated=3    safe_abstain=84 
+    DoS attacks-SlowHTTPTest   n=100 correct=100  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DoS attacks-Slowloris      n=100 correct=0    unsafe_allow=0    missed_alert=0    false_block=0    escalated=93   safe_abstain=7  
+    FTP-BruteForce             n=100 correct=100  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    Infilteration              n=100 correct=93   unsafe_allow=0    missed_alert=7    false_block=0    escalated=0    safe_abstain=0  
+    SSH-Bruteforce             n=100 correct=100  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+
+  --- hand_rules (n=1100) ---
+    attacks (truth BLOCK) let through as ALLOW        18/900       2.0%  [1.3, 3.1]
+    attacks blocked (with proof)                     400/900      44.4%  [41.2, 47.7]
+    attacks escalated as ALERT (abstain)             482/900      53.6%  [50.3, 56.8]
+    infiltration (truth ALERT) let through as ALLOW     7/100       7.0%  [3.4, 13.7]
+    benign allowed                                    20/100      20.0%  [13.3, 28.9]
+    benign falsely BLOCKED                             0/100       0.0%  [0.0, 3.7]
+    benign escalated (alert burden)                   80/100      80.0%  [71.1, 86.7]
+    decisions carrying a proof (coverage)            653/1100     59.4%  [56.4, 62.2]
+
+Flow tier  n=1100
+  system                       correct  unsafe_allow  missed_alert   false_block     escalated  safe_abstain
+  induced_selected               0.664         0.000         0.039         0.000         0.000         0.297
+  verification status: {'no_proof_abstain': 384, 'certified': 716}
+  benign flows not allowed (alert burden): 36/100 = 0.36
+  per attack group:
+    benign         n=100 correct=0.64  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.36
+    botnet         n=100 correct=0.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=1.00
+    bruteforce     n=200 correct=0.92  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.08
+    dos            n=600 correct=0.71  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.29
+    infiltration   n=100 correct=0.57  unsafe_allow=0.00  missed_alert=0.43  false_block=0.00  escalated=0.00  safe_abstain=0.00
+  per RAW label - shows exactly which attack families fail:
+    Benign                     n=100 correct=64   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=36 
+    Bot                        n=100 correct=0    unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=100
+    DDOS attack-HOIC           n=100 correct=89   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=11 
+    DDOS attack-LOIC-UDP       n=100 correct=100  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DoS attacks-GoldenEye      n=100 correct=15   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=85 
+    DoS attacks-Hulk           n=100 correct=95   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=5  
+    DoS attacks-SlowHTTPTest   n=100 correct=96   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=4  
+    DoS attacks-Slowloris      n=100 correct=30   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=70 
+    FTP-BruteForce             n=100 correct=88   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=12 
+    Infilteration              n=100 correct=57   unsafe_allow=0    missed_alert=43   false_block=0    escalated=0    safe_abstain=0  
+    SSH-Bruteforce             n=100 correct=96   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=4  
+
+  --- induced_selected (n=1100) ---
+    attacks (truth BLOCK) let through as ALLOW         0/900       0.0%  [0.0, 0.4]
+    attacks blocked (with proof)                     609/900      67.7%  [64.5, 70.6]
+    attacks escalated as ALERT (abstain)             291/900      32.3%  [29.4, 35.5]
+    infiltration (truth ALERT) let through as ALLOW    43/100      43.0%  [33.7, 52.8]
+    benign allowed                                    64/100      64.0%  [54.2, 72.7]
+    benign falsely BLOCKED                             0/100       0.0%  [0.0, 3.7]
+    benign escalated (alert burden)                   36/100      36.0%  [27.3, 45.8]
+    decisions carrying a proof (coverage)            716/1100     65.1%  [62.2, 67.9]
+
+Flow tier  n=1100
+  system                       correct  unsafe_allow  missed_alert   false_block     escalated  safe_abstain
+  induced_strict                 0.645         0.000         0.000         0.000         0.000         0.355
+  verification status: {'no_proof_abstain': 491, 'certified': 609}
+  benign flows not allowed (alert burden): 100/100 = 1.00
+  per attack group:
+    benign         n=100 correct=0.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=1.00
+    botnet         n=100 correct=0.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=1.00
+    bruteforce     n=200 correct=0.92  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.08
+    dos            n=600 correct=0.71  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.29
+    infiltration   n=100 correct=1.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.00
+  per RAW label - shows exactly which attack families fail:
+    Benign                     n=100 correct=0    unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=100
+    Bot                        n=100 correct=0    unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=100
+    DDOS attack-HOIC           n=100 correct=89   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=11 
+    DDOS attack-LOIC-UDP       n=100 correct=100  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DoS attacks-GoldenEye      n=100 correct=15   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=85 
+    DoS attacks-Hulk           n=100 correct=95   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=5  
+    DoS attacks-SlowHTTPTest   n=100 correct=96   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=4  
+    DoS attacks-Slowloris      n=100 correct=30   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=70 
+    FTP-BruteForce             n=100 correct=88   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=12 
+    Infilteration              n=100 correct=100  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    SSH-Bruteforce             n=100 correct=96   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=4  
+
+  --- induced_strict (n=1100) ---
+    attacks (truth BLOCK) let through as ALLOW         0/900       0.0%  [0.0, 0.4]
+    attacks blocked (with proof)                     609/900      67.7%  [64.5, 70.6]
+    attacks escalated as ALERT (abstain)             291/900      32.3%  [29.4, 35.5]
+    infiltration (truth ALERT) let through as ALLOW     0/100       0.0%  [0.0, 3.7]
+    benign allowed                                     0/100       0.0%  [0.0, 3.7]
+    benign falsely BLOCKED                             0/100       0.0%  [0.0, 3.7]
+    benign escalated (alert burden)                  100/100     100.0%  [96.3, 100.0]
+    decisions carrying a proof (coverage)            609/1100     55.4%  [52.4, 58.3]
+
+========== REALISTIC-prevalence test n = 2000 | class priors: {'ALLOW': 0.622, 'BLOCK': 0.362, 'ALERT': 0.017}
+
+Flow tier  n=2000
+  system                       correct  unsafe_allow  missed_alert   false_block     escalated  safe_abstain
+  hand_rules                     0.260         0.018         0.002         0.001         0.076         0.643
+  verification status: {'no_proof_abstain': 1312, 'certified': 688}
+  benign flows not allowed (alert burden): 942/1243 = 0.76
+  per attack group:
+    benign         n=1243correct=0.24  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.11  safe_abstain=0.65
+    botnet         n=103 correct=0.01  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.99
+    bruteforce     n=138 correct=1.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.00
+    dos            n=483 correct=0.11  unsafe_allow=0.07  missed_alert=0.00  false_block=0.00  escalated=0.04  safe_abstain=0.78
+    infiltration   n=33  correct=0.88  unsafe_allow=0.00  missed_alert=0.12  false_block=0.00  escalated=0.00  safe_abstain=0.00
+  per RAW label - shows exactly which attack families fail:
+    Benign                     n=1243correct=301  unsafe_allow=0    missed_alert=0    false_block=1    escalated=133  safe_abstain=808
+    Bot                        n=103 correct=1    unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=102
+    DDOS attack-HOIC           n=247 correct=0    unsafe_allow=1    missed_alert=0    false_block=0    escalated=0    safe_abstain=246
+    DDOS attack-LOIC-UDP       n=1   correct=1    unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DoS attacks-GoldenEye      n=15  correct=0    unsafe_allow=2    missed_alert=0    false_block=0    escalated=12   safe_abstain=1  
+    DoS attacks-Hulk           n=166 correct=0    unsafe_allow=32   missed_alert=0    false_block=0    escalated=5    safe_abstain=129
+    DoS attacks-SlowHTTPTest   n=50  correct=50   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DoS attacks-Slowloris      n=4   correct=0    unsafe_allow=0    missed_alert=0    false_block=0    escalated=3    safe_abstain=1  
+    FTP-BruteForce             n=70  correct=70   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    Infilteration              n=33  correct=29   unsafe_allow=0    missed_alert=4    false_block=0    escalated=0    safe_abstain=0  
+    SSH-Bruteforce             n=68  correct=68   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+
+  --- hand_rules (n=2000) ---
+    attacks (truth BLOCK) let through as ALLOW        35/724       4.8%  [3.5, 6.6]
+    attacks blocked (with proof)                     190/724      26.2%  [23.2, 29.6]
+    attacks escalated as ALERT (abstain)             499/724      68.9%  [65.5, 72.2]
+    infiltration (truth ALERT) let through as ALLOW     4/33       12.1%  [4.8, 27.3]
+    benign allowed                                   301/1243     24.2%  [21.9, 26.7]
+    benign falsely BLOCKED                             1/1243      0.1%  [0.0, 0.5]
+    benign escalated (alert burden)                  941/1243     75.7%  [73.2, 78.0]
+    decisions carrying a proof (coverage)            688/2000     34.4%  [32.3, 36.5]
+
+Flow tier  n=2000
+  system                       correct  unsafe_allow  missed_alert   false_block     escalated  safe_abstain
+  induced_selected               0.719         0.001         0.008         0.003         0.000         0.270
+  verification status: {'certified': 1444, 'no_proof_abstain': 556}
+  benign flows not allowed (alert burden): 393/1243 = 0.32
+  per attack group:
+    benign         n=1243correct=0.68  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.31
+    botnet         n=103 correct=0.00  unsafe_allow=0.01  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.99
+    bruteforce     n=138 correct=0.93  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.07
+    dos            n=483 correct=0.92  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.08
+    infiltration   n=33  correct=0.52  unsafe_allow=0.00  missed_alert=0.48  false_block=0.00  escalated=0.00  safe_abstain=0.00
+  per RAW label - shows exactly which attack families fail:
+    Benign                     n=1243correct=850  unsafe_allow=0    missed_alert=0    false_block=6    escalated=0    safe_abstain=387
+    Bot                        n=103 correct=0    unsafe_allow=1    missed_alert=0    false_block=0    escalated=0    safe_abstain=102
+    DDOS attack-HOIC           n=247 correct=231  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=16 
+    DDOS attack-LOIC-UDP       n=1   correct=1    unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DoS attacks-GoldenEye      n=15  correct=4    unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=11 
+    DoS attacks-Hulk           n=166 correct=161  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=5  
+    DoS attacks-SlowHTTPTest   n=50  correct=43   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=7  
+    DoS attacks-Slowloris      n=4   correct=2    unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=2  
+    FTP-BruteForce             n=70  correct=66   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=4  
+    Infilteration              n=33  correct=17   unsafe_allow=0    missed_alert=16   false_block=0    escalated=0    safe_abstain=0  
+    SSH-Bruteforce             n=68  correct=63   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=5  
+
+  --- induced_selected (n=2000) ---
+    attacks (truth BLOCK) let through as ALLOW         1/724       0.1%  [0.0, 0.8]
+    attacks blocked (with proof)                     571/724      78.9%  [75.7, 81.7]
+    attacks escalated as ALERT (abstain)             152/724      21.0%  [18.2, 24.1]
+    infiltration (truth ALERT) let through as ALLOW    16/33       48.5%  [32.5, 64.8]
+    benign allowed                                   850/1243     68.4%  [65.7, 70.9]
+    benign falsely BLOCKED                             6/1243      0.5%  [0.2, 1.0]
+    benign escalated (alert burden)                  387/1243     31.1%  [28.6, 33.8]
+    decisions carrying a proof (coverage)           1444/2000     72.2%  [70.2, 74.1]
+
+Flow tier  n=2000
+  system                       correct  unsafe_allow  missed_alert   false_block     escalated  safe_abstain
+  induced_strict                 0.302         0.000         0.000         0.003         0.000         0.695
+  verification status: {'no_proof_abstain': 1423, 'certified': 577}
+  benign flows not allowed (alert burden): 1243/1243 = 1.00
+  per attack group:
+    benign         n=1243correct=0.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=1.00
+    botnet         n=103 correct=0.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=1.00
+    bruteforce     n=138 correct=0.93  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.07
+    dos            n=483 correct=0.92  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.08
+    infiltration   n=33  correct=1.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.00
+  per RAW label - shows exactly which attack families fail:
+    Benign                     n=1243correct=0    unsafe_allow=0    missed_alert=0    false_block=6    escalated=0    safe_abstain=1237
+    Bot                        n=103 correct=0    unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=103
+    DDOS attack-HOIC           n=247 correct=231  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=16 
+    DDOS attack-LOIC-UDP       n=1   correct=1    unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DoS attacks-GoldenEye      n=15  correct=4    unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=11 
+    DoS attacks-Hulk           n=166 correct=161  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=5  
+    DoS attacks-SlowHTTPTest   n=50  correct=43   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=7  
+    DoS attacks-Slowloris      n=4   correct=2    unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=2  
+    FTP-BruteForce             n=70  correct=66   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=4  
+    Infilteration              n=33  correct=33   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    SSH-Bruteforce             n=68  correct=63   unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=5  
+
+  --- induced_strict (n=2000) ---
+    attacks (truth BLOCK) let through as ALLOW         0/724       0.0%  [0.0, 0.5]
+    attacks blocked (with proof)                     571/724      78.9%  [75.7, 81.7]
+    attacks escalated as ALERT (abstain)             153/724      21.1%  [18.3, 24.3]
+    infiltration (truth ALERT) let through as ALLOW     0/33        0.0%  [0.0, 10.4]
+    benign allowed                                     0/1243      0.0%  [0.0, 0.3]
+    benign falsely BLOCKED                             6/1243      0.5%  [0.2, 1.0]
+    benign escalated (alert burden)                 1237/1243     99.5%  [99.0, 99.8]
+    decisions carrying a proof (coverage)            577/2000     28.9%  [26.9, 30.9]
+
+example certified decision: BLOCK: web_port > 0 and init_fwd_win <= 29810 and init_fwd_win <= 225 and init_fwd_win > 223 (rule LEAF20_BLOCK; on held-out calibration flows 123/123 matched this action, 95% lower bound on purity 0.97).

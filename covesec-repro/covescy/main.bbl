@@ -1,0 +1,177 @@
+\begin{thebibliography}{26}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Breiman et~al.(1984)Breiman, Friedman, Olshen, and Stone]{Breiman1984}
+Leo Breiman, Jerome~H. Friedman, Richard~A. Olshen, and Charles~J. Stone.
+\newblock \emph{Classification and Regression Trees}.
+\newblock Wadsworth, 1984.
+
+\bibitem[Brundage et~al.(2020)]{Brundage2020}
+Miles Brundage et~al.
+\newblock Toward trustworthy {AI} development: Mechanisms for supporting
+  verifiable claims.
+\newblock \emph{arXiv preprint arXiv:2004.07213}, 2020.
+
+\bibitem[de~Moura and Bj{\o}rner(2008)]{deMoura2008}
+Leonardo de~Moura and Nikolaj Bj{\o}rner.
+\newblock {Z3}: An efficient {SMT} solver.
+\newblock In \emph{Tools and Algorithms for the Construction and Analysis of
+  Systems (TACAS)}, 2008.
+
+\bibitem[Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and
+  Zettlemoyer]{Dettmers2023}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer.
+\newblock {QLoRA}: Efficient finetuning of quantized {LLMs}.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+
+\bibitem[Dhuliawala et~al.(2023)Dhuliawala, Komeili, Xu, Raileanu, Li,
+  Celikyilmaz, and Weston]{Dhuliawala2023}
+Shehzaad Dhuliawala, Mojtaba Komeili, Jing Xu, Roberta Raileanu, Xian Li, Asli
+  Celikyilmaz, and Jason Weston.
+\newblock Chain-of-verification reduces hallucination in large language models.
+\newblock \emph{arXiv preprint arXiv:2309.11495}, 2023.
+
+\bibitem[Dubey et~al.(2024)]{Dubey2024}
+Abhimanyu Dubey et~al.
+\newblock The {Llama} 3 herd of models.
+\newblock \emph{arXiv preprint arXiv:2407.21783}, 2024.
+
+\bibitem[Engelen et~al.(2021)Engelen, Rimmer, and Joosen]{Engelen2021}
+Gints Engelen, Vera Rimmer, and Wouter Joosen.
+\newblock Troubleshooting an intrusion detection dataset: The {CICIDS2017} case
+  study.
+\newblock In \emph{IEEE Security and Privacy Workshops (SPW)}, 2021.
+
+\bibitem[Greshake et~al.(2023)Greshake, Abdelnabi, Mishra, Endres, Holz, and
+  Fritz]{Greshake2023}
+Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten
+  Holz, and Mario Fritz.
+\newblock Not what you've signed up for: Compromising real-world
+  {LLM}-integrated applications with indirect prompt injection.
+\newblock In \emph{Proceedings of the ACM Workshop on Artificial Intelligence
+  and Security (AISec)}, 2023.
+
+\bibitem[Ji et~al.(2023)Ji, Lee, Frieske, Yu, Su, Xu, Ishii, Bang, Madotto, and
+  Fung]{Ji2023}
+Ziwei Ji, Nayeon Lee, Rita Frieske, Tiezheng Yu, Dan Su, Yan Xu, Etsuko Ishii,
+  Ye~Jin Bang, Andrea Madotto, and Pascale Fung.
+\newblock Survey of hallucination in natural language generation.
+\newblock \emph{ACM Computing Surveys}, 55\penalty0 (12), 2023.
+
+\bibitem[Lewis et~al.(2020)Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal,
+  K{\"u}ttler, Lewis, Yih, Rockt{\"a}schel, Riedel, and Kiela]{Lewis2020}
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir
+  Karpukhin, Naman Goyal, Heinrich K{\"u}ttler, Mike Lewis, Wen-tau Yih, Tim
+  Rockt{\"a}schel, Sebastian Riedel, and Douwe Kiela.
+\newblock Retrieval-augmented generation for knowledge-intensive {NLP} tasks.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2020.
+
+\bibitem[Liu et~al.(2022)Liu, Engelen, Lynar, Essam, and Joosen]{Liu2022}
+Lisa Liu, Gints Engelen, Timothy Lynar, Daryl Essam, and Wouter Joosen.
+\newblock Error prevalence in {NIDS} datasets: A case study on {CIC-IDS-2017}
+  and {CSE-CIC-IDS-2018}.
+\newblock In \emph{IEEE Conference on Communications and Network Security
+  (CNS)}, 2022.
+
+\bibitem[Lundberg and Lee(2017)]{Lundberg2017}
+Scott~M. Lundberg and Su-In Lee.
+\newblock A unified approach to interpreting model predictions.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2017.
+
+\bibitem[Lyu et~al.(2023)Lyu, Havaldar, Stein, Zhang, Rao, Wong, Apidianaki,
+  and Callison-Burch]{Lyu2023}
+Qing Lyu, Shreya Havaldar, Adam Stein, Li~Zhang, Delip Rao, Eric Wong, Marianna
+  Apidianaki, and Chris Callison-Burch.
+\newblock Faithful chain-of-thought reasoning.
+\newblock In \emph{Proceedings of IJCNLP-AACL}, 2023.
+
+\bibitem[McNemar(1947)]{McNemar1947}
+Quinn McNemar.
+\newblock Note on the sampling error of the difference between correlated
+  proportions or percentages.
+\newblock \emph{Psychometrika}, 12\penalty0 (2):\penalty0 153--157, 1947.
+
+\bibitem[Necula(1997)]{Necula1997}
+George~C. Necula.
+\newblock Proof-carrying code.
+\newblock In \emph{Proceedings of the 24th ACM SIGPLAN-SIGACT Symposium on
+  Principles of Programming Languages (POPL)}, 1997.
+
+\bibitem[Pan et~al.(2023)Pan, Albalak, Wang, and Wang]{Pan2023}
+Liangming Pan, Alon Albalak, Xinyi Wang, and William~Yang Wang.
+\newblock {Logic-LM}: Empowering large language models with symbolic solvers
+  for faithful logical reasoning.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP}, 2023.
+
+\bibitem[Parasuraman and Manzey(2010)]{Parasuraman2010}
+Raja Parasuraman and Dietrich~H. Manzey.
+\newblock Complacency and bias in human use of automation: An attentional
+  integration.
+\newblock \emph{Human Factors}, 52\penalty0 (3), 2010.
+
+\bibitem[Pedregosa et~al.(2011)]{Pedregosa2011}
+Fabian Pedregosa et~al.
+\newblock Scikit-learn: Machine learning in {Python}.
+\newblock \emph{Journal of Machine Learning Research}, 12:\penalty0 2825--2830,
+  2011.
+
+\bibitem[Perez and Ribeiro(2022)]{Perez2022}
+F{\'a}bio Perez and Ian Ribeiro.
+\newblock Ignore previous prompt: Attack techniques for language models.
+\newblock \emph{arXiv preprint arXiv:2211.09527}, 2022.
+
+\bibitem[{Qwen Team}(2024)]{Qwen2024}
+{Qwen Team}.
+\newblock {Qwen2.5} technical report.
+\newblock \emph{arXiv preprint arXiv:2412.15115}, 2024.
+
+\bibitem[Ribeiro et~al.(2016)Ribeiro, Singh, and Guestrin]{Ribeiro2016}
+Marco~Tulio Ribeiro, Sameer Singh, and Carlos Guestrin.
+\newblock ``why should {I} trust you?'': Explaining the predictions of any
+  classifier.
+\newblock In \emph{Proceedings of the 22nd ACM SIGKDD International Conference
+  on Knowledge Discovery and Data Mining}, 2016.
+
+\bibitem[Sharafaldin et~al.(2018)Sharafaldin, Lashkari, and
+  Ghorbani]{Sharafaldin2018}
+Iman Sharafaldin, Arash~Habibi Lashkari, and Ali~A. Ghorbani.
+\newblock Toward generating a new intrusion detection dataset and intrusion
+  traffic characterization.
+\newblock In \emph{Proceedings of the 4th International Conference on
+  Information Systems Security and Privacy (ICISSP)}, 2018.
+
+\bibitem[Strom et~al.(2018)Strom, Applebaum, Miller, Nickels, Pennington, and
+  Thomas]{Strom2018}
+Blake~E. Strom, Andy Applebaum, Doug~P. Miller, Kathryn~C. Nickels, Adam~G.
+  Pennington, and Cody~B. Thomas.
+\newblock {MITRE ATT\&CK}: Design and philosophy.
+\newblock Technical report, The MITRE Corporation, 2018.
+
+\bibitem[Wilson(1927)]{Wilson1927}
+Edwin~B. Wilson.
+\newblock Probable inference, the law of succession, and statistical inference.
+\newblock \emph{Journal of the American Statistical Association}, 22\penalty0
+  (158):\penalty0 209--212, 1927.
+
+\bibitem[Wolf et~al.(2020)]{Wolf2020}
+Thomas Wolf et~al.
+\newblock Transformers: State-of-the-art natural language processing.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in
+  Natural Language Processing: System Demonstrations}, 2020.
+
+\bibitem[Ye et~al.(2023)Ye, Chen, Dillig, and Durrett]{Ye2023}
+Xi~Ye, Qiaochu Chen, Isil Dillig, and Greg Durrett.
+\newblock {SatLM}: Satisfiability-aided language models using declarative
+  prompting.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+
+\end{thebibliography}

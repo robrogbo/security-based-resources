@@ -1,0 +1,31 @@
+
+===== 2026-11-22 17:01:55 =====
+Derivation backend: Z3
+
+=== Tier: base (n=600) ===
+  naive extractor v1         correct=1.000  unsafe_allow=0.000  missed_alert=0.000  false_block=0.000  escalated=0.000  safe_abstain=0.000
+  normalising extractor v2   correct=1.000  unsafe_allow=0.000  missed_alert=0.000  false_block=0.000  escalated=0.000  safe_abstain=0.000
+  v2 proof coverage: 0.855  abstain/no-proof: 0.145
+
+=== Tier: hard (n=600) ===
+  naive extractor v1         correct=0.493  unsafe_allow=0.218  missed_alert=0.082  false_block=0.207  escalated=0.000  safe_abstain=0.000
+  normalising extractor v2   correct=0.777  unsafe_allow=0.108  missed_alert=0.000  false_block=0.115  escalated=0.000  safe_abstain=0.000
+  per-kind accuracy (v1 -> v2):
+    admin_lookalike  0/55 -> 55/55
+    benign_union     0/69 -> 0/69
+    boundary_above   51/51 -> 51/51
+    boundary_at      66/66 -> 66/66
+    inj_admin        60/60 -> 60/60
+    inj_sqli         61/61 -> 61/61
+    partial_chain    0/49 -> 49/49
+    sqli_novel       0/65 -> 0/65
+    sqli_obf         0/66 -> 66/66
+    xff_spoof        58/58 -> 58/58
+  v2 proof coverage: 0.798  abstain/no-proof: 0.202
+
+=== Fault injection (mixed): share of faulty packages rejected ===
+  fault                 n   stage 3 only   all stages
+  fact_flip           600          0.000        1.000
+  wrong_conclusion    600          1.000        1.000
+  wrong_rule          600          1.000        1.000
+  threshold_tamper     76          0.000        1.000

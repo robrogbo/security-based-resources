@@ -1,0 +1,20 @@
+\begin{table}[t]\centering\small
+\caption{Ablations on the 250 test events. Final = CoVE-Sec; unsafe and abstention are event counts; Ungr.\ = unsafe plus false-block decisions of the ungrounded system; Fact err.\ = wrong exact-fact answers (percent of 1250).}
+\label{tab:llm-abl}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Configuration & Final correct & Final unsafe & Final abstain & Ungr.\ wrong & Fact err.\\
+\midrule
+\multicolumn{6}{l}{\emph{Qwen2.5-7B-Instruct}}\\
+Factored, raw view (primary) & 87.6 [82.9, 91.1] & 0 & 31 & 27 & 3.3\\
+Factored, normalised view added & 87.2 [82.5, 90.8] & 6 & 26 & 34 & 3.3\\
+Joint (baseline decision in prompt) & 89.2 [84.7, 92.5] & 0 & 27 & 36 & 6.2\\
+\midrule
+\multicolumn{6}{l}{\emph{Llama-3.1-8B-Instruct}}\\
+Factored, raw view (primary) & 91.2 [87.0, 94.1] & 0 & 22 & 9 & 0.8\\
+Factored, normalised view added & 90.0 [85.7, 93.1] & 0 & 25 & 12 & 0.8\\
+Joint (baseline decision in prompt) & 65.6 [59.5, 71.2] & 0 & 86 & 53 & 17.4\\
+\bottomrule
+\end{tabular}}
+\end{table}

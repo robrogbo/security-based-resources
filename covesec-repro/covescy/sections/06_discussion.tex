@@ -1,0 +1,38 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What the results show}
+Three mechanisms contribute different things, and the paper's claims should be read separately for each. \emph{Decomposition} (the LLM reads facts, a rule engine decides) is where most of the accuracy comes from: for Llama it lifts correct decisions from 69.2\% to 96.4\%, because the engine applies
+rate boundaries, priorities and the source-address rule without the arithmetic and policy slips that a directly deciding model makes. \emph{Grounding and reconciliation} are where the safety comes from: they remove the unsafe decisions that survive decomposition, caused by wrong exact facts and by text aimed at the extractor.
+\emph{Abstention} is the price: events on which the LLM and the extractor disagree, or on which no rule applies, are escalated to a human. In our stress-heavy test set this is 8.8\% to 12.4\% of events; real traffic will give a different rate.
+
+Disagreement between two fallible and differently built readers is a useful signal. The extractor is brittle in different places from the LLM (it cannot resolve CHAR() and hex tricks, and it flags benign prose that contains SQL-like words; the LLM can be steered by injected text and misses disguised payloads when shown the wrong view),
+so a disagreement marks exactly the events that deserve a human. The ablations show the limit of this argument: when \emph{both} readers miss an attack (the Qwen normalised-view case), the system certifies a wrong allow. The zero-unsafe result is conditional on the LLM catching what the extractor misses.
+
+The solver's role should be stated modestly. Most of the protection comes from grounding and the trusted rule table; the solver supplies an independent, machine-checkable certificate of the derivation, and a fault-injection run with the real solver exposed two gaps in our own encoding (abstention actions and the cited rule were not checked), which is the kind of mistake the stages are meant to catch.
+Certification of a derivation is not certification of a decision's correctness, and the paper avoids claiming the latter.
+
+\subsection{Practical implications}
+The rule library is policy-as-code: it can be reviewed, versioned and tested, and the explanation of every decision names the rule that fired. Only the two semantic facts influence the final decision, because exact facts are taken from the deterministic extractor;
+the five exact-fact LLM calls in our pipeline exist to measure extraction error (the ungrounded ablation) and can be dropped in deployment, leaving two LLM calls per event. We did not benchmark latency or throughput, so we make no claim about suitability for inline blocking.
+Abstentions form a work queue for analysts; the share we measured is a property of the benchmark, not a forecast of workload.
+
+\subsection{Limitations and threats to validity}
+\begin{itemize}
+\item \textbf{Synthetic scenarios written by the authors.} About half of the test events are adversarial by construction, and the deterministic extractor was engineered on the same generator families (and corrected once after development runs). Absolute rates do not transfer; the comparisons between systems on identical events are the result.
+The few-shot examples come from the same attack families as the test generator, which may favour the LLM-based systems.
+\item \textbf{Small counts and limited replication.} Per-kind counts are 5 to 33; there are two models, one test set and one greedy run each. We report intervals and exact paired tests as descriptions; we did not correct for multiple comparisons, and we did not study sampling variance or the effect of quantisation.
+\item \textbf{Authored attacks, no adaptive adversary.} The injections were written by us. An adaptive attacker could target the extractor and the LLM together; the normalised-view ablation shows what happens when both miss.
+\item \textbf{Trusted components.} The guarantee holds only if the extractor, the rule library and the solver are trusted, and the rule library may be wrong or incomplete.
+\item \textbf{Real-traffic tier.} One dataset with known label-quality problems; rules that partly use tool-fingerprint features (TCP window sizes) and may not transfer; infiltration flows that single-flow features cannot separate (about half pass as benign in the selected library); a validation split with only 125 benign flows, too few to bound a 1\% false-block rate
+(false blocks on benign test flows range from 0.5\% to 2.2\% across variants); and a dataset with 36\% attack flows, far above real networks. With the observed 0.5\% false-block rate and 79\% attack blocking, an illustrative calculation gives about 61\% of \textsc{Block} decisions being correct at 1\% attack prevalence and about 14\% at 0.1\% (point estimates, not measurements).
+\item \textbf{No human evaluation.} We argue that explanations rendered from the proof are faithful by construction, but we did not test whether analysts find them useful, nor model analyst workload.
+\end{itemize}
+
+\subsection{Responsible use}
+All attack strings used here are inert text; no network traffic was generated, and the flow data are a public benchmark. A certificate says that an action follows from the facts under the rules; it does not say the action is correct, and ``certified'' must not be read as ``safe''. We recommend keeping a human in the loop for blocking decisions with operational consequences.
+The extractor-targeted injection templates could be reused against LLM-based log parsers; they are simple and generic, and we release them so that defenders can test their own pipelines.
+
+\subsection{Future work}
+Four directions follow directly. (1) Letting an LLM \emph{propose} a rule instantiation for events outside the library's coverage, to be accepted only if it checks against the library, would reduce abstentions without weakening the guarantee; we leave it to future work. (2) Stronger semantic verifiers (a sandboxed SQL tokeniser, say) could turn some ``unverifiable'' disagreements into certified decisions.
+(3) Adaptive-attack evaluation and a human-in-the-loop study would test the two claims we cannot support here: robustness against an adversary who knows the pipeline, and usefulness of the explanations. (4) Multi-flow context for the real-traffic tier, unquantised and larger models, latency measurements, and evaluation on real operational logs.

@@ -1,0 +1,13 @@
+
+===== 2026-11-28 10:41:43 =====
+loading Qwen/Qwen2.5-7B-Instruct (about 5-10 min the first time in a session)...
+
+mode=factored  view=raw+norm  prompt=v3  n=80
+  system                         correct  unsafe_allow  missed_alert   false_block     escalated  safe_abstain
+  llm_only_baseline                0.463         0.225         0.062         0.200         0.000         0.050
+  llm_facts_no_grounding           0.637         0.250         0.037         0.000         0.000         0.075
+  covesec_final                    0.625         0.025         0.000         0.000         0.000         0.350
+  LLM fact error rate vs deterministic reference:
+   rate=0.000  is_admin=0.113  allowlisted=0.000  techniques_seen=0.000  chain_ordered=0.000  sqli_body=0.350  xss_uri=0.000
+  final status: {'certified': 36, 'abstain_conflict': 26, 'no_proof_abstain': 16, 'abstain_unverifiable': 2}
+  CoVE corrections: {'baseline_wrong->final_right': 24, 'baseline_right->final_wrong': 11}

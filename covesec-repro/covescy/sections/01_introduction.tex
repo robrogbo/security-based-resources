@@ -1,0 +1,47 @@
+\section{Introduction}
+\label{sec:intro}
+
+Automated security agents now block addresses, quarantine hosts and enforce firewall rules faster than a human can read a log.
+Their decisions carry operational cost: a wrong block interrupts a service, and a wrong allow lets an attack through.
+The operators who answer for these actions usually receive only the action itself (for example, \texttt{BLOCK 192.168.1.5}) with no
+auditable reason. That gap weakens trust calibration, slows incident response, and makes accountability hard when an automated action has consequences.
+
+Large language models (LLMs) can produce fluent natural-language explanations, which suggests a route to interpretable agents. But LLMs also hallucinate
+\cite{Ji2023}, and in security an explanation that sounds right and is wrong is worse than none: it gives a false sense of understanding and can misdirect an analyst.
+The input is also hostile. Payloads, URIs and headers are written by the party being defended against, so any LLM that reads them can be steered by injected text
+\cite{Perez2022,Greshake2023}. We therefore want the communicative power of an LLM without making the decision, or the explanation, depend on trusting it.
+
+Chain-of-Verification (CoVE) \cite{Dhuliawala2023} reduces hallucination by drafting an answer, planning verification questions, answering them independently of the draft,
+and revising. We adapt this idea to automated security actions and extend it in three ways. First, the object being verified is an \emph{action} with its justification, and the
+facts behind it are checked against the event itself. Second, verification does not rely on the model's own knowledge: each fact is read in an isolated, least-context prompt
+and then reconciled with a deterministic extractor, and the LLM is treated as an untrusted proposer. Third, the verified facts feed a rule library, and a three-stage verifier
+checks that the action follows from the facts under the trusted rules, with an SMT solver \cite{deMoura2008} checking the derivation. The result is a \emph{proof-carrying
+decision}: an action, a human-readable explanation rendered from the proof, and a certificate that an independent checker can validate. Where no rule applies, or the LLM and the
+extractor disagree, the system abstains with an explicit ``no formal proof'' alert instead of guessing.
+
+The guarantee is deliberately narrow, and we state it precisely (Section~\ref{sec:threat}): a certified action is the action that the trusted rule library prescribes for the facts
+that deterministic extraction computes from the event. It is not a claim that the event is malicious, nor that the rules are right.
+
+\paragraph{Findings.}
+On 250 synthetic events from 20 scenario kinds, about half adversarial, two open models (Qwen2.5-7B and Llama-3.1-8B) show the same pattern.
+An LLM that decides directly, even with the full policy and worked examples in its prompt, makes unsafe or false-block decisions in 21.6\% and 30.8\% of events.
+Splitting the work (the LLM extracts facts; a rule engine decides) raises accuracy but still leaves 10.0\% and 3.6\% unsafe decisions, because extractors err and can be hijacked
+by text aimed at them. Adding grounding and reconciliation removes every unsafe allow, missed alert and false block in 250 events for both models, at the cost of abstaining on 12.4\% and 8.8\% of events.
+The cost is real: a deterministic system alone is more accurate than CoVE-Sec on this set (94.8\%), but it makes 13 wrong decisions that CoVE-Sec turns into abstentions.
+Two ablations qualify the picture: joint verification, in which the baseline decision is shown to the verifier, corrupts Llama's facts (0.8\% to 17.4\% wrong), and showing the
+model a normalised payload made Qwen miss most of the SQL-injection payloads that the extractor cannot resolve, so the zero-unsafe result holds for the raw view only.
+On real traffic from CSE-CIC-IDS2018, rules induced offline and wrapped in the same verifier block 79\% of attack flows with a proof and let 0.1\% through on a prevalence-realistic sample.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{A proof-carrying design for LLM-assisted security actions}: least-context factored verification, deterministic grounding, a trusted rule library, and abstention by construction,
+with a threat model that covers hallucinated facts, unsound reasoning and prompt injection (Section~\ref{sec:method}).
+\item \textbf{A three-stage verifier} and evidence that each stage is needed: a solver alone accepts derivations built on hallucinated facts or weakened thresholds, while the stages together reject every injected fault (Section~\ref{sec:results}).
+\item \textbf{An adversarial benchmark and protocol}: a scenario generator with 20 kinds (obfuscation, look-alikes, forged headers, four kinds of injection including attacks on the fact extractor), a six-way outcome taxonomy that separates unsafe decisions from abstentions, and an evaluation on two open models with paired statistics.
+\item \textbf{A real-traffic study} in which rules induced from flow statistics are certified by the same verifier, including a safe-fail operating point and ablations that expose tool-fingerprint dependence (Section~\ref{sec:flows}).
+\item \textbf{Open artifacts}: code, notebooks, per-event records, logs and scripts that regenerate every table in the paper without a GPU (Appendix~\ref{app:repro}).
+\end{enumerate}
+
+\paragraph{Outline.}
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} describes the method, Section~\ref{sec:setup} the experimental setup and its disclosures,
+Section~\ref{sec:results} the results, and Section~\ref{sec:discussion} discusses implications and limitations.

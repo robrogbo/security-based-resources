@@ -1,0 +1,18 @@
+\begin{table}[t]\centering\small
+\caption{Balanced test sample ($n=1100$: 900 attack, 100 infiltration, 100 benign flows). Percent [Wilson 95\% CI].}
+\label{tab:flow-bal}
+\begin{tabular}{lccc}
+\toprule
+ & Hand-written & Induced (selected) & Induced (strict)\\
+\midrule
+Attacks let through (\textsc{Allow}) & 2.0 [1.3, 3.1] & 0.0 [0.0, 0.4] & 0.0 [0.0, 0.4]\\
+Attacks blocked with proof & 44.4 [41.2, 47.7] & 67.7 [64.5, 70.6] & 67.7 [64.5, 70.6]\\
+Attacks escalated (no proof) & 53.6 [50.3, 56.8] & 32.3 [29.4, 35.5] & 32.3 [29.4, 35.5]\\
+Infiltration let through & 7.0 [3.4, 13.7] & 43.0 [33.7, 52.8] & 0.0 [0.0, 3.7]\\
+Benign allowed & 20.0 [13.3, 28.9] & 64.0 [54.2, 72.7] & 0.0 [0.0, 3.7]\\
+Benign falsely blocked & 0.0 [0.0, 3.7] & 0.0 [0.0, 3.7] & 0.0 [0.0, 3.7]\\
+Benign escalated & 80.0 [71.1, 86.7] & 36.0 [27.3, 45.8] & 100.0 [96.3, 100.0]\\
+Decisions with a proof & 59.4 [56.4, 62.2] & 65.1 [62.2, 67.9] & 55.4 [52.4, 58.3]\\
+\bottomrule
+\end{tabular}
+\end{table}

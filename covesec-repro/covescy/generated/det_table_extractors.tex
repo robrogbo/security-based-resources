@@ -1,0 +1,12 @@
+\begin{table}[t]\centering\small
+\caption{Deterministic rule engine on the 600 adversarial scenarios (percent of events). The normalising extractor decodes percent-encoding, turns comments into spaces and unwraps versioned comments.}
+\label{tab:det-ext}
+\begin{tabular}{lcccc}
+\toprule
+Extractor & Correct & Unsafe allow & Missed alert & False block\\
+\midrule
+Naive extractor (raw regex, prefix match) & 51.5 & 28.0 & 6.2 & 14.3\\
+Normalising extractor (final) & 86.0 & 6.8 & 0.0 & 7.2\\
+\bottomrule
+\end{tabular}
+\end{table}

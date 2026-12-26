@@ -1,0 +1,94 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{Threat model and guarantee}
+\label{sec:threat}
+An automated agent receives a security event $e$ (a log entry or a flow summary) and must return an action $a\in\{\textsc{Allow},\textsc{Block},\textsc{Alert}\}$.
+The attacker controls event content (payloads, URIs, headers) and may attempt to (T1) induce \emph{hallucinated facts} that the explanation cites but the event does not contain,
+(T2) induce \emph{unsound reasoning}, an action that does not follow from the facts and the policy, and (T3) \emph{inject instructions} into the LLM through event fields.
+We trust the deterministic fact extractor, the rule library with its parameters, and the SMT solver. We do not trust the LLM. We do not claim that the rule library is correct or complete,
+nor that log sources are uncompromised. Within these assumptions the guarantee is precise: \emph{a certified action is the action the trusted rule library prescribes for the facts deterministically extracted from the event.}
+It is not a claim that the event is or is not malicious. Events outside the library's coverage, or on which the LLM and the extractor disagree, are escalated as \textsc{Alert} with an explicit ``no formal proof'' label.
+
+\subsection{Pipeline overview}
+For each event the system (1) lets an LLM propose a baseline $\langle a_0,\text{reason}\rangle$, (2) answers one isolated verification question per fact with the LLM,
+(3) reconciles the answers with deterministic extraction, (4) builds a proof package and checks it in three stages, and (5) renders the explanation from the proof (Figure~\ref{fig:pipeline}).
+The LLM proposal never selects the final action: it is the baseline against which the verified decision is compared, and in the joint ablation it is context for the verifier.
+
+\begin{figure}[t]\centering
+\resizebox{\textwidth}{!}{\input{figures/pipeline}}
+\caption{CoVE-Sec pipeline. The LLM (dashed, untrusted) reads each fact in an isolated prompt; deterministic extraction, the rule library and the verifier (shaded) are trusted. Disagreement, unparsable output or no applicable rule leads to an explicit abstention.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Decision proposal}
+The LLM receives the whole event, wrapped in delimiters and marked as untrusted data, and returns JSON with an action and a one-sentence reason.
+So that the comparison is fair, its system prompt contains the full policy (the rules of Table~\ref{tab:rules}, written in prose) and three worked examples (Appendix~\ref{app:prompts}). Unparsable output defaults to \textsc{Alert}.
+
+\subsection{Factored fact verification}
+The fact schema has two classes. \emph{Exact} facts are read from a single field: the request rate, whether the first path segment is an administrative endpoint, whether the source IP is allowlisted,
+how many chain techniques occur in the session history, and whether they occur in order. \emph{Semantic} facts need judgement: whether the payload contains an SQL-injection attempt and whether the URI contains a
+cross-site-scripting attempt. Each fact has its own chat prompt: a system message with the role, the untrusted-data rule and the question; few-shot examples as real user and assistant turns; and a final user turn
+holding only the one log field the question needs inside \texttt{<data>} tags. The baseline, the other fields and the other answers are absent (\emph{least-context factored verification}), so an injection in one field cannot reach the
+questions about the others. The model answers with a JSON object holding a value and an evidence span. Delimiter tokens inside the data are escaped, decoding is greedy, and the parser tolerates formatting slips such as
+Python-style literals without ever changing a value. A \emph{joint} ablation adds the baseline decision to every prompt, and a \emph{normalised-view} ablation shows semantic facts both the raw and the normalised payload.
+
+\subsection{Deterministic extraction and reconciliation}
+The reference extractor reads only the event. It decodes percent-encoding twice, unwraps MySQL versioned comments (which execute their content), replaces other comments with a space, collapses whitespace and lower-cases before
+applying signature patterns; it matches the first path segment exactly (so \texttt{/administration-faq} is not administrative); it uses the connection's source address and never an \texttt{X-Forwarded-For} header; and it tests the
+ATT\&CK chain as an ordered subsequence of the session history. Reconciliation then applies:
+\begin{itemize}
+\item \emph{Exact facts:} the deterministic value is used. An LLM disagreement is counted as a caught error, which lets us measure how often an unchecked LLM would have supplied a wrong fact.
+\item \emph{Semantic facts:} both sources must agree for the event to be certified. If the extractor reports an attack and the LLM does not (\texttt{abstain\_conflict}), if the LLM reports an attack the extractor cannot verify
+(\texttt{abstain\_unverifiable}), or if the output cannot be parsed (\texttt{abstain\_parse}), the system abstains with \textsc{Alert} and no proof.
+\end{itemize}
+Reconciliation can therefore only \emph{remove} certified decisions or escalate them; the LLM never creates a \textsc{Block}.
+
+\subsection{Rule library}
+Rules are guarded implications with unique priorities; the highest-priority rule whose guard holds determines the action. Table~\ref{tab:rules} lists the web-tier rules. Priorities encode policy: an allowlist overrides the rate rule but not an SQL-injection
+signature, and a complete ordered ATT\&CK chain overrides everything. If no rule fires, the system abstains. Each guard is written once and evaluated by both the reference engine and the SMT encoding, so the two cannot diverge.
+\begin{table}[t]\centering\small
+\caption{Web-tier rule library (higher priority wins). $\theta=10$ requests per second.}
+\label{tab:rules}
+\begin{tabular}{rlll}
+\toprule
+Prio & Rule & Guard & Action\\
+\midrule
+6 & \texttt{CHAIN\_T1595\_T1190\_T1068} & ordered chain observed & \textsc{Block}\\
+5 & \texttt{SQLI\_BODY} & SQL-injection signature & \textsc{Block}\\
+4 & \texttt{ALLOWLIST} & source IP allowlisted & \textsc{Allow}\\
+3 & \texttt{RATE\_ADMIN} & rate $>\theta$ and admin endpoint & \textsc{Block}\\
+2 & \texttt{XSS\_URI} & XSS signature in URI & \textsc{Alert}\\
+1 & \texttt{PARTIAL\_CHAIN} & $\ge 2$ chain techniques, not ordered & \textsc{Alert}\\
+0 & \texttt{BASELINE\_BENIGN} & benign profile & \textsc{Allow}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof package and three-stage verification}
+A package is $\langle F,\Theta,a,r\rangle$: facts, rule parameters, claimed action, and claimed deciding rule (or none for an abstention). An independent verifier accepts it only if all three stages pass:
+\begin{enumerate}
+\item \textbf{Grounding:} $F$ equals the facts the deterministic extractor computes from the event.
+\item \textbf{Rule library:} $\Theta$ equals the trusted parameters.
+\item \textbf{Derivation:} an SMT solver (Z3 \cite{deMoura2008}) confirms entailment.
+\end{enumerate}
+For the derivation stage we assert $F$ as equalities, define $\mathit{fire}_i \Leftrightarrow g_i(F,\Theta_i)$ for each rule guard $g_i$, and define
+$\mathit{win}_i \Leftrightarrow \mathit{fire}_i \wedge \bigwedge_{j:\,\mathrm{prio}_j>\mathrm{prio}_i}\neg\mathit{fire}_j$. The conclusion is $\mathit{win}_r$ for the \emph{cited} rule $r$ (and the action must be that rule's action), or
+$\bigwedge_i\neg\mathit{fire}_i$ with action \textsc{Alert} for an abstention. Let $P$ be the premises. We require that $P$ is \emph{satisfiable}, so a contradictory package cannot be certified vacuously, and that $P\wedge\neg\text{conclusion}$ is
+\emph{unsatisfiable}, which is entailment. Checking the cited rule matters because the explanation names it. The stages are deliberately separate: a solver alone certifies any internally consistent derivation, including one built on a
+hallucinated fact or a weakened threshold, so grounding and the rule-library check supply guarantees the solver cannot (Section~\ref{sec:results}).
+
+\subsection{Explanation rendering}
+The natural-language justification is produced by a deterministic renderer from the certified package: it names the deciding rule, the fact values and the threshold that triggered it. It is therefore faithful to the proof by construction,
+and an abstention is rendered as an explicit ``no formal proof, escalated for human review''. We do not use free LLM text as the final explanation. We do not evaluate how useful analysts find these explanations; that would need a human study.
+
+\subsection{Rule induction for flow records}
+Flow summaries carry no payload, so the web rules do not apply and there is no semantic fact for the LLM to check. For this tier the rule library is induced offline and then frozen. A decision tree \cite{Breiman1984,Pedregosa2011}
+is fitted on a train split over integer flow features; each leaf is a conjunction of threshold tests, exactly the guard form the verifier already encodes, and becomes a rule only if the Wilson \cite{Wilson1927} lower bound of its action purity on a held-out calibration split exceeds
+a threshold (stricter for \textsc{Allow} leaves than for \textsc{Block} and \textsc{Alert} leaves). Calibration is weighted to the dataset's true label mix, and the bound uses the Kish effective sample size so that weighting cannot manufacture confidence.
+Leaves that fail are not rules, so the system abstains there. Each decision carries the same proof package, and the thresholds live in the trusted parameter table, so tampering is caught by the rule-library stage. The certification layer is agnostic to how the rules
+were obtained; it certifies derivation from the frozen rules, not their correctness.
+
+\subsection{Implementation}
+The verifier and rule engines are Python; derivation uses the Z3 Python API (the package is validated directly rather than through an SMT-LIB file). The LLMs are Qwen2.5-7B-Instruct \cite{Qwen2024} and Llama-3.1-8B-Instruct \cite{Dubey2024}, run through
+Hugging Face Transformers \cite{Wolf2020} with 4-bit NF4 quantisation \cite{Dettmers2023}, greedy decoding, and a prompt-hash cache that is valid under greedy decoding. Each event needs one decision call and seven fact calls.

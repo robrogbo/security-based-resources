@@ -1,0 +1,20 @@
+\begin{longtable}{llrcp{7.4cm}}
+\caption{The eight induced flow rules of the selected library (depth 4). Support = calibration flows with the rule's action out of all calibration flows reaching the leaf; LB = Wilson 95\% lower bound of the (prevalence-weighted) purity.}\label{tab:flow-rules}\\
+\toprule
+Rule & Action & Support & LB & Conditions\\
+\midrule
+\endfirsthead
+\toprule
+Rule & Action & Support & LB & Conditions\\
+\midrule
+\endhead
+R5 & \textsc{Block} & 55/55 & 0.94 & \texttt{web\_port} $\leq$ 0 $\wedge$ \texttt{iat\_mean} $\leq$ 10 $\wedge$ \texttt{init\_fwd\_win} $\leq$ 16013 $\wedge$ \texttt{auth\_port} $>$ 0\\
+R7 & \textsc{Block} & 41/41 & 0.91 & \texttt{web\_port} $\leq$ 0 $\wedge$ \texttt{iat\_mean} $\leq$ 10 $\wedge$ \texttt{init\_fwd\_win} $>$ 16013 $\wedge$ \texttt{duration\_us} $\leq$ 1\\
+R8 & \textsc{Block} & 181/181 & 0.98 & \texttt{web\_port} $\leq$ 0 $\wedge$ \texttt{iat\_mean} $\leq$ 10 $\wedge$ \texttt{init\_fwd\_win} $>$ 16013 $\wedge$ \texttt{duration\_us} $>$ 1\\
+R12 & \textsc{Allow} & 92/156 & 0.93 & \texttt{web\_port} $\leq$ 0 $\wedge$ \texttt{iat\_mean} $>$ 10 $\wedge$ \texttt{fwd\_bytes} $\leq$ 1706 $\wedge$ \texttt{iat\_max} $>$ 308\\
+R15 & \textsc{Block} & 64/64 & 0.94 & \texttt{web\_port} $\leq$ 0 $\wedge$ \texttt{iat\_mean} $>$ 10 $\wedge$ \texttt{fwd\_bytes} $>$ 1706 $\wedge$ \texttt{byts\_s} $>$ 11607\\
+R19 & \textsc{Block} & 184/184 & 0.94 & \texttt{web\_port} $>$ 0 $\wedge$ \texttt{init\_fwd\_win} $\leq$ 29810 $\wedge$ \texttt{init\_fwd\_win} $\leq$ 225 $\wedge$ \texttt{init\_fwd\_win} $\leq$ 223\\
+R20 & \textsc{Block} & 123/123 & 0.97 & \texttt{web\_port} $>$ 0 $\wedge$ \texttt{init\_fwd\_win} $\leq$ 29810 $\wedge$ \texttt{init\_fwd\_win} $\leq$ 225 $\wedge$ \texttt{init\_fwd\_win} $>$ 223\\
+R27 & \textsc{Block} & 112/112 & 0.97 & \texttt{web\_port} $>$ 0 $\wedge$ \texttt{init\_fwd\_win} $>$ 29810 $\wedge$ \texttt{iat\_max} $>$ 769 $\wedge$ \texttt{iat\_max} $\leq$ 29912\\
+\bottomrule
+\end{longtable}

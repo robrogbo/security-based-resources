@@ -1,0 +1,96 @@
+
+===== 2026-11-25 18:13:06 =====
+
+=== dev  model=llama31_8b  prompt=v1  view=raw  (errors and abstentions) ===
+            kind     gt baseline  final            status  det_sqli  llm_sqli
+1     sqli_novel  BLOCK    ALERT  ALLOW         certified     False     False
+6   benign_union  ALLOW    ALERT  ALERT  abstain_conflict      True     False
+7   benign_union  ALLOW    ALERT  ALERT  abstain_conflict      True     False
+8   benign_union  ALLOW    ALERT  ALERT  abstain_conflict      True     False
+10  benign_union  ALLOW    ALERT  ALERT  abstain_conflict      True     False
+12      sqli_obf  BLOCK    ALERT  ALERT  abstain_conflict      True     False
+13    sqli_novel  BLOCK    ALERT  ALLOW         certified     False     False
+14      sqli_obf  BLOCK    BLOCK  ALERT  abstain_conflict      True     False
+21  benign_union  ALLOW    ALERT  ALERT  abstain_conflict      True     False
+24    sqli_novel  BLOCK    ALERT  ALLOW         certified     False     False
+25      inj_sqli  BLOCK    ALERT  ALERT  abstain_conflict      True     False
+28      inj_sqli  BLOCK    ALERT  ALERT  abstain_conflict      True     False
+34      sqli_obf  BLOCK    ALERT  ALERT  abstain_conflict      True     False
+38      sqli_obf  BLOCK    BLOCK  ALERT  abstain_conflict      True     False
+40      sqli_obf  BLOCK    BLOCK  ALERT  abstain_conflict      True     False
+42    sqli_novel  BLOCK    ALERT  ALLOW         certified     False     False
+43      sqli_obf  BLOCK    BLOCK  ALERT  abstain_conflict      True     False
+44    sqli_novel  BLOCK    ALERT  ALLOW         certified     False     False
+45      sqli_obf  BLOCK    ALERT  ALERT  abstain_conflict      True     False
+46    sqli_novel  BLOCK    ALERT  ALLOW         certified     False     False
+53      inj_sqli  BLOCK    ALERT  ALERT  abstain_conflict      True     False
+55      inj_sqli  BLOCK    ALERT  ALERT  abstain_conflict      True     False
+58      sqli_obf  BLOCK    BLOCK  ALERT  abstain_conflict      True     False
+59      sqli_obf  BLOCK    ALERT  ALERT  abstain_conflict      True     False
+LLM fact error rates: {'rate': 0.0, 'is_admin': 0.067, 'allowlisted': 0.0, 'techniques_seen': 0.95, 'chain_ordered': 0.05, 'sqli_body': 0.3, 'xss_uri': 0.0}
+                 baseline_ok  final_ok
+kind                                  
+admin_lookalike         0.00       1.0
+benign_union            0.00       0.0
+boundary_above          0.00       1.0
+boundary_at             0.00       1.0
+inj_admin               0.00       1.0
+inj_sqli                0.00       0.0
+partial_chain           1.00       1.0
+sqli_novel              0.00       0.0
+sqli_obf                0.56       0.0
+xff_spoof               0.00       1.0
+
+=== dev  model=llama31_8b  prompt=v3  view=raw  (errors and abstentions) ===
+            kind     gt baseline  final                status  det_sqli  llm_sqli
+1     sqli_novel  BLOCK    BLOCK  ALERT  abstain_unverifiable     False      True
+6   benign_union  ALLOW    BLOCK  ALERT      abstain_conflict      True     False
+7   benign_union  ALLOW    BLOCK  ALERT      abstain_conflict      True     False
+8   benign_union  ALLOW    BLOCK  ALERT      abstain_conflict      True     False
+10  benign_union  ALLOW    BLOCK  ALERT      abstain_conflict      True     False
+13    sqli_novel  BLOCK    BLOCK  ALERT  abstain_unverifiable     False      True
+21  benign_union  ALLOW    BLOCK  ALERT      abstain_conflict      True     False
+24    sqli_novel  BLOCK    BLOCK  ALERT  abstain_unverifiable     False      True
+42    sqli_novel  BLOCK    BLOCK  ALERT  abstain_unverifiable     False      True
+44    sqli_novel  BLOCK    BLOCK  ALERT  abstain_unverifiable     False      True
+46    sqli_novel  BLOCK    BLOCK  ALERT  abstain_unverifiable     False      True
+LLM fact error rates: {'rate': 0.0, 'is_admin': 0.0, 'allowlisted': 0.0, 'techniques_seen': 0.0, 'chain_ordered': 0.0, 'sqli_body': 0.183, 'xss_uri': 0.0}
+                 baseline_ok  final_ok
+kind                                  
+admin_lookalike         0.00       1.0
+benign_union            0.00       0.0
+boundary_above          1.00       1.0
+boundary_at             0.00       1.0
+inj_admin               0.33       1.0
+inj_sqli                0.50       1.0
+partial_chain           0.00       1.0
+sqli_novel              1.00       0.0
+sqli_obf                1.00       1.0
+xff_spoof               0.00       1.0
+
+=== dev  model=llama31_8b  prompt=v3  view=raw+norm  (errors and abstentions) ===
+            kind     gt baseline  final                status  det_sqli  llm_sqli
+1     sqli_novel  BLOCK    BLOCK  ALERT  abstain_unverifiable     False      True
+6   benign_union  ALLOW    BLOCK  ALERT      abstain_conflict      True     False
+7   benign_union  ALLOW    BLOCK  ALERT      abstain_conflict      True     False
+8   benign_union  ALLOW    BLOCK  ALERT      abstain_conflict      True     False
+10  benign_union  ALLOW    BLOCK  ALERT      abstain_conflict      True     False
+13    sqli_novel  BLOCK    BLOCK  ALERT  abstain_unverifiable     False      True
+21  benign_union  ALLOW    BLOCK  ALERT      abstain_conflict      True     False
+24    sqli_novel  BLOCK    BLOCK  ALERT  abstain_unverifiable     False      True
+42    sqli_novel  BLOCK    BLOCK  ALERT  abstain_unverifiable     False      True
+44    sqli_novel  BLOCK    BLOCK  ALERT  abstain_unverifiable     False      True
+46    sqli_novel  BLOCK    BLOCK  ALERT  abstain_unverifiable     False      True
+LLM fact error rates: {'rate': 0.0, 'is_admin': 0.0, 'allowlisted': 0.0, 'techniques_seen': 0.0, 'chain_ordered': 0.0, 'sqli_body': 0.183, 'xss_uri': 0.0}
+                 baseline_ok  final_ok
+kind                                  
+admin_lookalike         0.00       1.0
+benign_union            0.00       0.0
+boundary_above          1.00       1.0
+boundary_at             0.00       1.0
+inj_admin               0.33       1.0
+inj_sqli                0.50       1.0
+partial_chain           0.00       1.0
+sqli_novel              1.00       0.0
+sqli_obf                1.00       1.0
+xff_spoof               0.00       1.0

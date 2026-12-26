@@ -1,0 +1,7 @@
+# Enough to regenerate every table and number of the paper from the archived records (no GPU, no model, no dataset):
+numpy
+pandas
+scikit-learn
+z3-solver
+# Only to re-run the LLM experiments (see notebooks/01_llm_tier_gpu_colab.ipynb; Colab installs these itself):
+#   transformers accelerate bitsandbytes>=0.46.1 torch

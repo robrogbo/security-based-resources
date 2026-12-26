@@ -1,0 +1,46 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Chain-of-Verification and hallucination reduction.}
+Large language models (LLMs) produce fluent but sometimes ungrounded text \cite{Ji2023}. Chain-of-Verification
+(CoVE) \cite{Dhuliawala2023} reduces such errors by drafting an answer, planning verification questions, answering
+them independently of the draft (the \emph{factored} variant), and revising. Retrieval augmentation \cite{Lewis2020}
+grounds generation in documents but does not by itself guarantee that a conclusion follows from the evidence.
+We adopt CoVE's factored verification, but change what is verified (a security \emph{action}, not a passage)
+and what the verification is allowed to rely on (deterministic extraction and a trusted rule library, not the
+model's own parametric knowledge).
+
+\paragraph{LLMs combined with symbolic solvers.}
+Logic-LM \cite{Pan2023}, SatLM \cite{Ye2023} and Faithful Chain-of-Thought \cite{Lyu2023} translate a problem into a
+symbolic form that an external solver executes, so that the final answer is derived by the solver rather than
+by free-form generation. These systems trust the LLM to \emph{formalise} the problem. In a security setting
+that trust is exactly what an attacker targets, because the text to be formalised is attacker-influenced.
+CoVE-Sec instead fixes the formalisation: facts come from deterministic extractors, rules come from a trusted
+library, and the LLM's output is treated as an untrusted proposal that can only trigger abstention.
+
+\paragraph{Certificates and verifiable claims.}
+Proof-carrying code \cite{Necula1997} ships a program with a certificate that a small trusted checker validates.
+The ``verifiable claims'' agenda \cite{Brundage2020} argues that AI systems should come with evidence others can check.
+We apply this idea to individual security decisions: each automated action carries a package that an
+independent checker validates with an SMT solver \cite{deMoura2008}.
+
+\paragraph{Prompt injection and untrusted input.}
+LLM-integrated applications that read attacker-controlled text are vulnerable to injected instructions
+\cite{Perez2022,Greshake2023}. Security logs are such text: payloads, URIs and headers are written by the party
+being defended against. We address this structurally by (i) giving each verification question only the single log field
+it needs, so that an injection in one field cannot reach questions about the others, and (ii) never letting an LLM
+answer override a deterministic extractor.
+
+\paragraph{Explainability for intrusion detection.}
+Post-hoc attribution methods such as LIME \cite{Ribeiro2016} and SHAP \cite{Lundberg2017} approximate a model's behaviour
+and give no guarantee that the explanation matches the decision procedure. Our explanations are \emph{rendered
+from the certified proof}, so the text and the derivation cannot disagree. Work on trust calibration shows that
+operators over-rely on automation when its output is not checkable \cite{Parasuraman2010}; a checkable certificate gives
+operators a way to verify instead of trust.
+
+\paragraph{Datasets.}
+We use rule-derived synthetic scenarios modelled on web-application rule families and ATT\&CK technique sequences
+\cite{Strom2018}, and flow records from CSE-CIC-IDS2018 \cite{Sharafaldin2018}. Label quality in these intrusion-detection
+datasets has been questioned \cite{Engelen2021,Liu2022}, which is one reason we map labels conservatively and report
+abstentions separately from errors.
+

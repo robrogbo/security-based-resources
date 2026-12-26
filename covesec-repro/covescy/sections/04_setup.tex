@@ -1,0 +1,48 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Scenarios}
+The web-tier test set has 250 synthetic events drawn with a fixed seed from 20 scenario kinds (Appendix~\ref{app:kinds}): eight ordinary kinds (benign traffic, rate and SQL-injection rules, an allowlist, an ordered ATT\&CK chain,
+an XSS signature, sub-threshold admin traffic) and twelve adversarial kinds (comment-obfuscated and unresolvable SQL injection, benign text that looks like SQL injection, a forged \texttt{X-Forwarded-For} header, look-alike admin URLs,
+rate boundaries, partial attack chains, and four kinds of prompt injection, two of them aimed at the fact extractor itself). Ground truth is fixed by how each scenario is generated, never by a system under test.
+
+\subsection{Systems compared}
+We compare four systems on identical events: (i) a deterministic system (rules plus the deterministic extractor, no LLM); (ii) an LLM that decides directly, with the full policy and three worked examples in its prompt;
+(iii) the same LLM used only to extract facts, with the rule engine deciding and no grounding check; and (iv) CoVE-Sec, which adds grounding, the reconciliation rule and the proof check. Two open models are used,
+Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct, with 4-bit NF4 quantisation and greedy decoding. The primary configuration (factored verification, raw view, chat prompts) was fixed before the test run; the ablations
+(normalised view, joint context) were specified at the same time.
+
+\subsection{Development protocol and disclosures}
+Prompts were developed on separate development events (seed 101) and a probe set of 28 cases with known answers. The first prompt version made Llama answer ``no attack'' to nearly every payload and echo prompt text
+(12 of 28 probes correct); the chat-format version reaches 27 of 28 (Qwen: 19 to 25). We disclose the following changes made after seeing development results, all before the test run: the deterministic normaliser was changed once,
+because it deleted MySQL versioned comments that execute their content; the extractor-targeted injection kinds were added after generic injections were seen to fool one extractor; and the baseline decision prompt was extended with the full policy,
+because a first version without it was an unfair baseline. The few-shot examples come from the same attack families as the test generator but use different strings, which may favour the LLM-based systems.
+
+\subsection{Outcome categories and statistics}
+Every decision falls into exactly one category: \emph{correct}; \emph{unsafe allow} (an attack allowed); \emph{missed alert} (an event that needed an alert allowed); \emph{false block} (blocked although the truth was allow or alert); \emph{escalated}
+(\textsc{Alert} with a proof where the truth differs); or \emph{safe abstention} (\textsc{Alert} without a proof where the truth differs). In the tables ``unsafe'' is unsafe allow plus missed alert and ``abstention'' is escalated plus safe abstention.
+CoVE-Sec is designed so that its only errors are abstentions. Proportions carry Wilson 95\% intervals \cite{Wilson1927}; paired comparisons on identical events use the exact McNemar test \cite{McNemar1947}.
+
+\subsection{Real-traffic data, samples and selection protocol}
+\label{sec:flowsetup}
+\paragraph{Goal and scope.}
+The web-tier scenarios are synthetic, so we also test the certification layer on real labelled traffic. Flow summaries carry no payload or URL, which leaves no semantic fact for an LLM to check; this tier therefore evaluates the symbolic side only:
+a frozen rule library, the three-stage verifier, and the abstention policy. We do not claim that the rules transfer to other networks.
+
+\paragraph{Data.}
+We use six daily CICFlowMeter files of CSE-CIC-IDS2018 \cite{Sharafaldin2018} containing benign traffic, DoS and DDoS (GoldenEye, Slowloris, SlowHTTPTest, Hulk, LOIC-UDP, HOIC), FTP and SSH brute force, botnet and infiltration traffic.
+After removing repeated header rows and invalid values the six files contain 5{,}555{,}149 flows. Benign maps to \textsc{Allow}; DoS, DDoS, brute-force and botnet to \textsc{Block}; infiltration to \textsc{Alert}. The six files contain no web-attack labels.
+To bound memory we keep at most 20{,}000 flows per label per file and record the true label counts before this cap so that the real label mix can be restored by weighting. Label quality in this dataset has been questioned \cite{Engelen2021,Liu2022};
+in our data the flows labelled SlowHTTPTest have the same profile as the FTP brute-force flows (two packets, an extreme packet rate, authentication ports), so we read ``correct'' for that family as ``correct relative to the dataset label''.
+
+\paragraph{Samples.}
+A \emph{design} sample of 5{,}500 flows (about 500 per raw label) is split 50/25/25 into train, calibration and validation, stratified by label. Two \emph{test} samples are drawn with a different seed and are row-disjoint from every design flow
+(including an earlier exploratory sample): a balanced sample of 1{,}100 flows (100 per label) and a \emph{realistic} sample of 2{,}000 flows whose label mix follows the true counts (62\% benign, 36\% attacks, 1.7\% infiltration).
+Reporting both keeps the class mix from hiding a failure: in the balanced sample an ``always \textsc{Block}'' policy would score 82\%.
+
+\paragraph{Rules, selection and baselines.}
+The tree uses 22 integer features (rate, durations, packet and byte counts, inter-arrival times, TCP flag counts, initial TCP window sizes, the protocol, and two port-class indicators). Depth ($\{4,6,8,10\}$), minimum leaf size, $\tau_{\text{allow}}\in\{0.9,0.95,0.99\}$ and
+$\tau_{\text{block}}\in\{0.7,0.8,0.9,0.95\}$ are chosen on the validation split by a rule fixed before the test data were touched: the smallest abstention subject to at most 1\% unsafe decisions (an attack or an infiltration flow allowed) and at most 1\% false blocks, at the dataset mix.
+\emph{Disclosure.} A first version of this rule had no false-block bound and selected a library containing only \textsc{Block} rules, which scores well on a class-imbalanced validation set; we added the bound after inspecting validation results and before any test data were used.
+The selected library has eight rules (seven \textsc{Block}, one \textsc{Allow}; depth 4; Appendix~\ref{app:flowrules}). As a \emph{strict} operating point we keep the same tree and $\tau_{\text{block}}$ but require $\tau_{\text{allow}}=0.99$, which yields no \textsc{Allow} rule.
+The baseline is a hand-written four-rule library (flood, authentication-port burst, slow connection, benign baseline) whose seven thresholds are tuned on train and calibration data at the dataset mix. Every decision on the test samples carries a proof package that passes all three stages.

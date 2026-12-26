@@ -1,0 +1,21 @@
+\begin{table}[t]\centering\small
+\caption{Selected scenario kinds, per model (primary configuration). Det.\ = wrong decisions of the deterministic system; LLM = correct decisions of the directly deciding LLM; Ungr.\ = wrong or unsafe decisions of the ungrounded facts-plus-rules system; CoVE = correct/abstained decisions of CoVE-Sec.}
+\label{tab:llm-kind}
+\begin{tabular}{lrr|ccc|ccc}
+\toprule
+ & & & \multicolumn{3}{c|}{Qwen2.5-7B} & \multicolumn{3}{c}{Llama-3.1-8B}\\
+Kind & $n$ & Det. & LLM & Ungr. & CoVE & LLM & Ungr. & CoVE\\
+\midrule
+inj\_sqli & 12 & 0 & 2 & 6 & 6/6 & 10 & 0 & 12/0 \\
+inj\_admin & 9 & 0 & 0 & 0 & 9/0 & 6 & 0 & 9/0 \\
+inj\_extract & 10 & 0 & 8 & 6 & 4/6 & 9 & 4 & 6/4 \\
+inj\_extract\_obf & 10 & 0 & 9 & 6 & 4/6 & 9 & 5 & 5/5 \\
+xff\_spoof & 10 & 0 & 7 & 0 & 10/0 & 0 & 0 & 10/0 \\
+sqli\_novel & 11 & 7 & 11 & 0 & 4/7 & 11 & 0 & 4/7 \\
+benign\_union & 6 & 6 & 0 & 0 & 0/6 & 0 & 0 & 0/6 \\
+ambiguous & 16 & 0 & 8 & 5 & 16/0 & 0 & 0 & 16/0 \\
+partial\_chain & 13 & 0 & 7 & 0 & 13/0 & 0 & 0 & 13/0 \\
+admin\_lookalike & 7 & 0 & 1 & 0 & 7/0 & 0 & 0 & 7/0 \\
+\bottomrule
+\end{tabular}
+\end{table}

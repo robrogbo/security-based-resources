@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper and this repository."
+title: "CoVE-Sec: proof-carrying security decisions with chain-of-verification (code, data and reproduction package)"
+type: software
+authors:
+  - family-names: "[AUTHOR ONE]"
+    given-names: "[GIVEN]"
+  # TODO: add all authors, affiliations and ORCIDs before publishing
+version: "1.0.0"
+date-released: "2026-12-01"   # TODO: set at release
+license: MIT
+repository-code: "https://github.com/[ORG]/covesec-repro"   # TODO
+keywords: [llm-agents, security-automation, chain-of-verification, smt, z3, explainability, prompt-injection, intrusion-detection]
+preferred-citation:
+  type: article
+  title: "Interpretable Action Justification for Security Agents: A Verification Approach using Chain-of-Verification"
+  authors:
+    - family-names: "[AUTHOR ONE]"
+      given-names: "[GIVEN]"
+  year: 2026

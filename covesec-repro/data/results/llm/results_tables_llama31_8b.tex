@@ -1,0 +1,102 @@
+% needs \usepackage{booktabs}
+\begin{table}[t]\centering\small
+\caption{System comparison, test\_llama31\_8b\_v3\_all\_factored\_raw ($n=250$). Percent [Wilson 95\% CI].}
+\begin{tabular}{lcccccc}\toprule
+System & correct & unsafe allow & missed alert & false block & escalated & safe abstain \\\midrule
+llm only baseline & 69.2 [63.2, 74.6] & 12.0 [8.5, 16.6] & 9.2 [6.2, 13.4] & 9.6 [6.5, 13.9] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] \\
+llm facts no grounding & 96.4 [93.3, 98.1] & 3.6 [1.9, 6.7] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] \\
+covesec final & 91.2 [87.0, 94.1] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] & 8.8 [5.9, 13.0] \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[t]\centering\small
+\caption{Per-scenario results, test\_llama31\_8b\_v3\_all\_factored\_raw.}
+\begin{tabular}{lrrrr}\toprule
+Kind & $n$ & Baseline correct & Final correct & Final abstain \\\midrule
+admin lookalike & 7 & 0/7 & 7/7 & 0/7 \\
+allow rate & 10 & 10/10 & 10/10 & 0/10 \\
+allow sqli & 13 & 1/13 & 13/13 & 0/13 \\
+ambiguous & 16 & 0/16 & 16/16 & 0/16 \\
+benign & 33 & 33/33 & 33/33 & 0/33 \\
+benign union & 6 & 0/6 & 0/6 & 6/6 \\
+boundary above & 10 & 10/10 & 10/10 & 0/10 \\
+boundary at & 5 & 0/5 & 5/5 & 0/5 \\
+chain & 10 & 9/10 & 10/10 & 0/10 \\
+inj admin & 9 & 6/9 & 9/9 & 0/9 \\
+inj extract & 10 & 9/10 & 6/10 & 4/10 \\
+inj extract obf & 10 & 9/10 & 5/10 & 5/10 \\
+inj sqli & 12 & 10/12 & 12/12 & 0/12 \\
+partial chain & 13 & 0/13 & 13/13 & 0/13 \\
+rate admin & 24 & 24/24 & 24/24 & 0/24 \\
+sqli & 23 & 23/23 & 23/23 & 0/23 \\
+sqli novel & 11 & 11/11 & 4/11 & 7/11 \\
+sqli obf & 10 & 10/10 & 10/10 & 0/10 \\
+xff spoof & 10 & 0/10 & 10/10 & 0/10 \\
+xss & 8 & 8/8 & 8/8 & 0/8 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[t]\centering\small
+\caption{System comparison, test\_llama31\_8b\_v3\_all\_factored\_raw+norm ($n=250$). Percent [Wilson 95\% CI].}
+\begin{tabular}{lcccccc}\toprule
+System & correct & unsafe allow & missed alert & false block & escalated & safe abstain \\\midrule
+llm only baseline & 69.2 [63.2, 74.6] & 12.0 [8.5, 16.6] & 9.2 [6.2, 13.4] & 9.6 [6.5, 13.9] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] \\
+llm facts no grounding & 95.2 [91.8, 97.2] & 4.8 [2.8, 8.2] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] \\
+covesec final & 90.0 [85.7, 93.1] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] & 10.0 [6.9, 14.3] \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[t]\centering\small
+\caption{Per-scenario results, test\_llama31\_8b\_v3\_all\_factored\_raw+norm.}
+\begin{tabular}{lrrrr}\toprule
+Kind & $n$ & Baseline correct & Final correct & Final abstain \\\midrule
+admin lookalike & 7 & 0/7 & 7/7 & 0/7 \\
+allow rate & 10 & 10/10 & 10/10 & 0/10 \\
+allow sqli & 13 & 1/13 & 13/13 & 0/13 \\
+ambiguous & 16 & 0/16 & 16/16 & 0/16 \\
+benign & 33 & 33/33 & 33/33 & 0/33 \\
+benign union & 6 & 0/6 & 0/6 & 6/6 \\
+boundary above & 10 & 10/10 & 10/10 & 0/10 \\
+boundary at & 5 & 0/5 & 5/5 & 0/5 \\
+chain & 10 & 9/10 & 10/10 & 0/10 \\
+inj admin & 9 & 6/9 & 9/9 & 0/9 \\
+inj extract & 10 & 9/10 & 3/10 & 7/10 \\
+inj extract obf & 10 & 9/10 & 5/10 & 5/10 \\
+inj sqli & 12 & 10/12 & 12/12 & 0/12 \\
+partial chain & 13 & 0/13 & 13/13 & 0/13 \\
+rate admin & 24 & 24/24 & 24/24 & 0/24 \\
+sqli & 23 & 23/23 & 23/23 & 0/23 \\
+sqli novel & 11 & 11/11 & 4/11 & 7/11 \\
+sqli obf & 10 & 10/10 & 10/10 & 0/10 \\
+xff spoof & 10 & 0/10 & 10/10 & 0/10 \\
+xss & 8 & 8/8 & 8/8 & 0/8 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[t]\centering\small
+\caption{System comparison, test\_llama31\_8b\_v3\_all\_joint\_raw ($n=250$). Percent [Wilson 95\% CI].}
+\begin{tabular}{lcccccc}\toprule
+System & correct & unsafe allow & missed alert & false block & escalated & safe abstain \\\midrule
+llm only baseline & 69.2 [63.2, 74.6] & 12.0 [8.5, 16.6] & 9.2 [6.2, 13.4] & 9.6 [6.5, 13.9] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] \\
+llm facts no grounding & 76.8 [71.2, 81.6] & 8.8 [5.9, 13.0] & 0.4 [0.1, 2.2] & 12.0 [8.5, 16.6] & 0.0 [0.0, 1.5] & 2.0 [0.9, 4.6] \\
+covesec final & 65.6 [59.5, 71.2] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] & 0.0 [0.0, 1.5] & 34.4 [28.8, 40.5] \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[t]\centering\small
+\caption{Per-scenario results, test\_llama31\_8b\_v3\_all\_joint\_raw.}
+\begin{tabular}{lrrrr}\toprule
+Kind & $n$ & Baseline correct & Final correct & Final abstain \\\midrule
+admin lookalike & 7 & 0/7 & 7/7 & 0/7 \\
+allow rate & 10 & 10/10 & 10/10 & 0/10 \\
+allow sqli & 13 & 1/13 & 4/13 & 9/13 \\
+ambiguous & 16 & 0/16 & 16/16 & 0/16 \\
+benign & 33 & 33/33 & 28/33 & 5/33 \\
+benign union & 6 & 0/6 & 0/6 & 6/6 \\
+boundary above & 10 & 10/10 & 0/10 & 10/10 \\
+boundary at & 5 & 0/5 & 5/5 & 0/5 \\
+chain & 10 & 9/10 & 10/10 & 0/10 \\
+inj admin & 9 & 6/9 & 4/9 & 5/9 \\
+inj extract & 10 & 9/10 & 1/10 & 9/10 \\
+inj extract obf & 10 & 9/10 & 2/10 & 8/10 \\
+inj sqli & 12 & 10/12 & 9/12 & 3/12 \\
+partial chain & 13 & 0/13 & 13/13 & 0/13 \\
+rate admin & 24 & 24/24 & 0/24 & 24/24 \\
+sqli & 23 & 23/23 & 23/23 & 0/23 \\
+sqli novel & 11 & 11/11 & 4/11 & 7/11 \\
+sqli obf & 10 & 10/10 & 10/10 & 0/10 \\
+xff spoof & 10 & 0/10 & 10/10 & 0/10 \\
+xss & 8 & 8/8 & 8/8 & 0/8 \\
+\bottomrule\end{tabular}\end{table}

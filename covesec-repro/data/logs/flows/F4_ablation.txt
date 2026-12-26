@@ -1,0 +1,77 @@
+
+===== 2026-11-28 00:09:17 =====
+
+########## no_tcp_window  (20 features): ['ack', 'auth_port', 'bwd_bytes', 'bwd_len_mean', 'bwd_pkts', 'byts_s', 'duration_us', 'fin', 'fwd_bytes', 'fwd_len_mean', 'fwd_pkts', 'iat_max', 'iat_mean', 'protocol', 'psh', 'rate', 'rst', 'syn', 'total_pkts', 'web_port']
+selected: {'tau': (0.9, 0.95, 0.95), 'min_support': 30, 'weighted': True, 'max_depth': 4, 'min_leaf': 10, 'tau_allow': 0.9, 'tau_block': 0.95} | rules: 2 | ALLOW rules: 1
+features actually used by the rules: ['duration_us', 'fwd_bytes', 'iat_max', 'rate', 'web_port']
+validation @dataset mix: correct=0.648 unsafe=0.009 false_block=0.001 abstain=0.342 benign_flag=0.320
+
+  --- no_tcp_window / BALANCED test (n=1100) ---
+    attacks (truth BLOCK) let through as ALLOW         0/900       0.0%  [0.0, 0.4]
+    attacks blocked (with proof)                     238/900      26.4%  [23.7, 29.4]
+    attacks escalated as ALERT (abstain)             662/900      73.6%  [70.6, 76.3]
+    infiltration (truth ALERT) let through as ALLOW    43/100      43.0%  [33.7, 52.8]
+    benign allowed                                    64/100      64.0%  [54.2, 72.7]
+    benign falsely BLOCKED                             3/100       3.0%  [1.0, 8.5]
+    benign escalated (alert burden)                   33/100      33.0%  [24.6, 42.7]
+    decisions carrying a proof (coverage)            349/1100     31.7%  [29.0, 34.5]
+
+  --- no_tcp_window / REALISTIC test (n=2000) ---
+    attacks (truth BLOCK) let through as ALLOW         1/724       0.1%  [0.0, 0.8]
+    attacks blocked (with proof)                     444/724      61.3%  [57.7, 64.8]
+    attacks escalated as ALERT (abstain)             279/724      38.5%  [35.1, 42.1]
+    infiltration (truth ALERT) let through as ALLOW    16/33       48.5%  [32.5, 64.8]
+    benign allowed                                   850/1243     68.4%  [65.7, 70.9]
+    benign falsely BLOCKED                            27/1243      2.2%  [1.5, 3.1]
+    benign escalated (alert burden)                  366/1243     29.4%  [27.0, 32.0]
+    decisions carrying a proof (coverage)           1338/2000     66.9%  [64.8, 68.9]
+
+########## no_window_no_flags  (15 features): ['auth_port', 'bwd_bytes', 'bwd_len_mean', 'bwd_pkts', 'byts_s', 'duration_us', 'fwd_bytes', 'fwd_len_mean', 'fwd_pkts', 'iat_max', 'iat_mean', 'protocol', 'rate', 'total_pkts', 'web_port']
+selected: {'tau': (0.9, 0.95, 0.95), 'min_support': 30, 'weighted': True, 'max_depth': 4, 'min_leaf': 10, 'tau_allow': 0.9, 'tau_block': 0.95} | rules: 3 | ALLOW rules: 1
+features actually used by the rules: ['auth_port', 'duration_us', 'fwd_bytes', 'iat_max', 'rate', 'web_port']
+validation @dataset mix: correct=0.699 unsafe=0.009 false_block=0.001 abstain=0.292 benign_flag=0.320
+
+  --- no_window_no_flags / BALANCED test (n=1100) ---
+    attacks (truth BLOCK) let through as ALLOW         0/900       0.0%  [0.0, 0.4]
+    attacks blocked (with proof)                     408/900      45.3%  [42.1, 48.6]
+    attacks escalated as ALERT (abstain)             492/900      54.7%  [51.4, 57.9]
+    infiltration (truth ALERT) let through as ALLOW    43/100      43.0%  [33.7, 52.8]
+    benign allowed                                    64/100      64.0%  [54.2, 72.7]
+    benign falsely BLOCKED                             3/100       3.0%  [1.0, 8.5]
+    benign escalated (alert burden)                   33/100      33.0%  [24.6, 42.7]
+    decisions carrying a proof (coverage)            519/1100     47.2%  [44.2, 50.1]
+
+  --- no_window_no_flags / REALISTIC test (n=2000) ---
+    attacks (truth BLOCK) let through as ALLOW         1/724       0.1%  [0.0, 0.8]
+    attacks blocked (with proof)                     550/724      76.0%  [72.7, 78.9]
+    attacks escalated as ALERT (abstain)             173/724      23.9%  [20.9, 27.1]
+    infiltration (truth ALERT) let through as ALLOW    16/33       48.5%  [32.5, 64.8]
+    benign allowed                                   852/1243     68.5%  [65.9, 71.1]
+    benign falsely BLOCKED                            27/1243      2.2%  [1.5, 3.1]
+    benign escalated (alert burden)                  364/1243     29.3%  [26.8, 31.9]
+    decisions carrying a proof (coverage)           1446/2000     72.3%  [70.3, 74.2]
+
+########## volume_and_ports_only  (10 features): ['auth_port', 'bwd_bytes', 'bwd_len_mean', 'bwd_pkts', 'fwd_bytes', 'fwd_len_mean', 'fwd_pkts', 'protocol', 'total_pkts', 'web_port']
+selected: {'tau': (0.9, 0.8, 0.8), 'min_support': 30, 'weighted': True, 'max_depth': 4, 'min_leaf': 30, 'tau_allow': 0.9, 'tau_block': 0.8} | rules: 4 | ALLOW rules: 1
+features actually used by the rules: ['auth_port', 'fwd_bytes', 'fwd_len_mean', 'fwd_pkts', 'total_pkts', 'web_port']
+validation @dataset mix: correct=0.344 unsafe=0.000 false_block=0.000 abstain=0.656 benign_flag=0.672
+
+  --- volume_and_ports_only / BALANCED test (n=1100) ---
+    attacks (truth BLOCK) let through as ALLOW         0/900       0.0%  [0.0, 0.4]
+    attacks blocked (with proof)                     355/900      39.4%  [36.3, 42.7]
+    attacks escalated as ALERT (abstain)             545/900      60.6%  [57.3, 63.7]
+    infiltration (truth ALERT) let through as ALLOW     2/100       2.0%  [0.6, 7.0]
+    benign allowed                                    36/100      36.0%  [27.3, 45.8]
+    benign falsely BLOCKED                             1/100       1.0%  [0.2, 5.4]
+    benign escalated (alert burden)                   63/100      63.0%  [53.2, 71.8]
+    decisions carrying a proof (coverage)            396/1100     36.0%  [33.2, 38.9]
+
+  --- volume_and_ports_only / REALISTIC test (n=2000) ---
+    attacks (truth BLOCK) let through as ALLOW         0/724       0.0%  [0.0, 0.5]
+    attacks blocked (with proof)                     251/724      34.7%  [31.3, 38.2]
+    attacks escalated as ALERT (abstain)             473/724      65.3%  [61.8, 68.7]
+    infiltration (truth ALERT) let through as ALLOW     1/33        3.0%  [0.5, 15.3]
+    benign allowed                                   450/1243     36.2%  [33.6, 38.9]
+    benign falsely BLOCKED                             8/1243      0.6%  [0.3, 1.3]
+    benign escalated (alert burden)                  785/1243     63.2%  [60.4, 65.8]
+    decisions carrying a proof (coverage)            711/2000     35.5%  [33.5, 37.7]

@@ -1,0 +1,12 @@
+
+===== 2026-11-25 17:50:30 =====
+
+mode=factored  view=raw  prompt=v1  n=60
+  system                         correct  unsafe_allow  missed_alert   false_block     escalated  safe_abstain
+  llm_only_baseline                0.350         0.333         0.233         0.083         0.000         0.000
+  llm_facts_no_grounding           0.867         0.100         0.000         0.033         0.000         0.000
+  covesec_final                    0.767         0.050         0.000         0.000         0.000         0.183
+  LLM fact error rate vs deterministic reference:
+   rate=0.000  is_admin=0.000  allowlisted=0.000  techniques_seen=0.000  chain_ordered=0.033  sqli_body=0.183  xss_uri=0.000
+  final status: {'no_proof_abstain': 12, 'certified': 37, 'abstain_conflict': 8, 'abstain_unverifiable': 3}
+  CoVE corrections: {'baseline_wrong->final_right': 33, 'baseline_right->final_wrong': 8}

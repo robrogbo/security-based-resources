@@ -1,0 +1,21 @@
+\section{Prompts}
+\label{app:prompts}
+The prompts below are generated from the released code (\texttt{src/llm\_pipeline.py}) and are exactly those used in the experiments (prompt version v3).
+\input{generated/appendix_prompts}
+
+\section{Scenario kinds}
+\label{app:kinds}
+\input{generated/appendix_scenarios}
+
+\section{Induced flow rules}
+\label{app:flowrules}
+\input{generated/appendix_flow_rules}
+
+\section{Reproducibility}
+\label{app:repro}
+\paragraph{Artifacts.} The repository contains the source (\texttt{src/}), the two Colab notebooks used to run the experiments, the original result bundles exactly as downloaded, the organised per-event records and logs, the scripts that regenerate every table of this paper
+from the archived records (no GPU, model or dataset download needed), the LaTeX sources, unit tests and a record of every protocol deviation and superseded run. The command \texttt{make reproduce} regenerates the tables and checks them against the archived logs.
+\paragraph{Versions and seeds.} Code versions: \texttt{covesec-v5-adaptive}, \texttt{llm\_pipeline-v6-chat}, \texttt{flows-v4}, \texttt{flow\_induce-v3} (the library was selected with \texttt{flow\_induce-v2}, which differs only in the reporting function), \texttt{make\_tables-v2}.
+Web-tier seeds: development 101, test 7. Flow tier: design 7, balanced test 2026, realistic test 2027. The models were run on a free-tier Google Colab GPU runtime with 4-bit NF4 quantisation and greedy decoding; the Z3 Python package reported version string 5.4.1.
+\paragraph{Data.} CSE-CIC-IDS2018 is not redistributed; the notebook downloads the six daily files from the public dataset bucket. The test samples and frozen libraries are archived as event records, so the flow tables can be recomputed without the dataset.
+\paragraph{Known deviations.} The repository's \texttt{docs/DEVIATIONS.md} lists every change made after seeing results (prompt versions, the normaliser fix, the extractor-targeted injection kinds, the Z3 encoding fix, and the flow selection rule), with dates and the bundles that evidence them.

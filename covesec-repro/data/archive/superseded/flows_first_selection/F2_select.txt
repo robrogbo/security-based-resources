@@ -1,0 +1,94 @@
+
+===== 2026-11-26 14:55:26 =====
+features used: ['ack', 'auth_port', 'bwd_bytes', 'bwd_len_mean', 'bwd_pkts', 'byts_s', 'duration_us', 'fin', 'fwd_bytes', 'fwd_len_mean', 'fwd_pkts', 'iat_max', 'iat_mean', 'init_bwd_win', 'init_fwd_win', 'protocol', 'psh', 'rate', 'rst', 'syn', 'total_pkts', 'web_port']
+  depth leaf   tau rules  correct unsafe+miss false_blk  abstain benign_flag   (validation, n=1375)
+      4   10   0.5     7    0.825       0.000     0.151    0.025        1.00  <== selected
+      4   10   0.7     6    0.689       0.000     0.023    0.288        1.00
+      4   10   0.8     6    0.689       0.000     0.023    0.288        1.00
+      4   10   0.9     5    0.543       0.000     0.004    0.453        1.00
+      4   10  0.95     4    0.516       0.000     0.004    0.480        1.00
+      4   10  0.99     0    0.091       0.000     0.000    0.909        1.00
+      4   30   0.5     7    0.825       0.000     0.151    0.025        1.00
+      4   30   0.7     6    0.689       0.000     0.023    0.288        1.00
+      4   30   0.8     6    0.689       0.000     0.023    0.288        1.00
+      4   30   0.9     5    0.543       0.000     0.004    0.453        1.00
+      4   30  0.95     4    0.516       0.000     0.004    0.480        1.00
+      4   30  0.99     0    0.091       0.000     0.000    0.909        1.00
+      6   10   0.5    11    0.856       0.000     0.023    0.121        1.00
+      6   10   0.7    11    0.856       0.000     0.023    0.121        1.00
+      6   10   0.8    10    0.794       0.000     0.020    0.186        1.00
+      6   10   0.9     8    0.659       0.000     0.008    0.333        1.00
+      6   10  0.95     6    0.577       0.000     0.005    0.418        1.00
+      6   10  0.99     0    0.091       0.000     0.000    0.909        1.00
+      6   30   0.5    11    0.843       0.000     0.023    0.134        1.00
+      6   30   0.7    11    0.843       0.000     0.023    0.134        1.00
+      6   30   0.8    10    0.781       0.000     0.020    0.199        1.00
+      6   30   0.9     8    0.646       0.000     0.008    0.346        1.00
+      6   30  0.95     6    0.564       0.000     0.005    0.431        1.00
+      6   30  0.99     0    0.091       0.000     0.000    0.909        1.00
+      8   10   0.5    11    0.777       0.000     0.002    0.220        1.00
+      8   10   0.7    11    0.777       0.000     0.002    0.220        1.00
+      8   10   0.8    11    0.777       0.000     0.002    0.220        1.00
+      8   10   0.9     9    0.719       0.000     0.002    0.279        1.00
+      8   10  0.95     7    0.663       0.000     0.002    0.335        1.00
+      8   10  0.99     0    0.091       0.000     0.000    0.909        1.00
+      8   30   0.5    11    0.734       0.000     0.002    0.264        1.00
+      8   30   0.7    11    0.734       0.000     0.002    0.264        1.00
+      8   30   0.8    11    0.734       0.000     0.002    0.264        1.00
+      8   30   0.9    10    0.734       0.000     0.002    0.264        1.00
+      8   30  0.95     6    0.588       0.000     0.001    0.410        1.00
+      8   30  0.99     0    0.091       0.000     0.000    0.909        1.00
+Selection rule (fixed in advance): smallest abstention subject to unsafe_allow+missed_alert <= 1% on validation.
+
+selected: {'tau': 0.5, 'min_support': 30, 'max_depth': 4, 'min_leaf': 10} | rules: 7
+Tuned on dev: {'VOLUME_FLOOD': {'min_pkts': 10, 'flood_theta': 500}, 'AUTH_BURST': {'auth_theta': 50}, 'SLOW_CONN': {'slow_ms': 1000, 'slow_rate': 20}, 'BASELINE_BENIGN': {'benign_max': 50, 'benign_ms': 10000}}
+dev outcomes: {'escalated': 733, 'correct': 1941, 'safe_abstain': 1347, 'unsafe_allow': 76, 'missed_alert': 28}
+At grid edge (range may be too narrow): ['VOLUME_FLOOD.min_pkts=10', 'SLOW_CONN.slow_ms=1000', 'SLOW_CONN.slow_rate=20', 'BASELINE_BENIGN.benign_max=50', 'BASELINE_BENIGN.benign_ms=10000']
+
+Flow tier  n=1375
+  system                       correct  unsafe_allow  missed_alert   false_block     escalated  safe_abstain
+  hand_rules                     0.459         0.018         0.015         0.000         0.166         0.343
+  verification status: {'no_proof_abstain': 563, 'certified': 812}
+  benign flows not allowed (alert burden): 99/125 = 0.79
+  per attack group:
+    benign         n=125 correct=0.21  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.08  safe_abstain=0.71
+    botnet         n=125 correct=0.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=1.00
+    bruteforce     n=250 correct=1.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.00
+    dos            n=750 correct=0.33  unsafe_allow=0.03  missed_alert=0.00  false_block=0.00  escalated=0.29  safe_abstain=0.34
+    infiltration   n=125 correct=0.84  unsafe_allow=0.00  missed_alert=0.16  false_block=0.00  escalated=0.00  safe_abstain=0.00
+  per RAW label - shows exactly which attack families fail:
+    Benign                     n=125 correct=26   unsafe_allow=0    missed_alert=0    false_block=0    escalated=10   safe_abstain=89 
+    Bot                        n=125 correct=0    unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=125
+    DDOS attack-HOIC           n=125 correct=0    unsafe_allow=1    missed_alert=0    false_block=0    escalated=0    safe_abstain=124
+    DDOS attack-LOIC-UDP       n=125 correct=125  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DoS attacks-GoldenEye      n=125 correct=0    unsafe_allow=3    missed_alert=0    false_block=0    escalated=112  safe_abstain=10 
+    DoS attacks-Hulk           n=125 correct=0    unsafe_allow=20   missed_alert=0    false_block=0    escalated=2    safe_abstain=103
+    DoS attacks-SlowHTTPTest   n=125 correct=125  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DoS attacks-Slowloris      n=125 correct=0    unsafe_allow=1    missed_alert=0    false_block=0    escalated=104  safe_abstain=20 
+    FTP-BruteForce             n=125 correct=125  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    Infilteration              n=125 correct=105  unsafe_allow=0    missed_alert=20   false_block=0    escalated=0    safe_abstain=0  
+    SSH-Bruteforce             n=125 correct=125  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+
+Flow tier  n=1375
+  system                       correct  unsafe_allow  missed_alert   false_block     escalated  safe_abstain
+  induced_rules                  0.825         0.000         0.000         0.151         0.000         0.025
+  verification status: {'certified': 1332, 'no_proof_abstain': 43}
+  benign flows not allowed (alert burden): 125/125 = 1.00
+  per attack group:
+    benign         n=125 correct=0.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.73  escalated=0.00  safe_abstain=0.27
+    botnet         n=125 correct=1.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.00
+    bruteforce     n=250 correct=1.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.00
+    dos            n=750 correct=1.00  unsafe_allow=0.00  missed_alert=0.00  false_block=0.00  escalated=0.00  safe_abstain=0.00
+    infiltration   n=125 correct=0.07  unsafe_allow=0.00  missed_alert=0.00  false_block=0.93  escalated=0.00  safe_abstain=0.00
+  per RAW label - shows exactly which attack families fail:
+    Benign                     n=125 correct=0    unsafe_allow=0    missed_alert=0    false_block=91   escalated=0    safe_abstain=34 
+    Bot                        n=125 correct=125  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DDOS attack-HOIC           n=125 correct=125  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DDOS attack-LOIC-UDP       n=125 correct=125  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DoS attacks-GoldenEye      n=125 correct=125  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DoS attacks-Hulk           n=125 correct=125  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DoS attacks-SlowHTTPTest   n=125 correct=125  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    DoS attacks-Slowloris      n=125 correct=125  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    FTP-BruteForce             n=125 correct=125  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  
+    Infilteration              n=125 correct=9    unsafe_allow=0    missed_alert=0    false_block=116  escalated=0    safe_abstain=0  
+    SSH-Bruteforce             n=125 correct=125  unsafe_allow=0    missed_alert=0    false_block=0    escalated=0    safe_abstain=0  

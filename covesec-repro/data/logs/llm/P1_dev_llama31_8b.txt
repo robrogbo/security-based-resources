@@ -1,0 +1,13 @@
+
+===== 2026-11-28 05:55:30 =====
+loading meta-llama/Llama-3.1-8B-Instruct (about 5-10 min the first time in a session)...
+
+mode=factored  view=raw  prompt=v3  n=80
+  system                         correct  unsafe_allow  missed_alert   false_block     escalated  safe_abstain
+  llm_only_baseline                0.425         0.225         0.113         0.237         0.000         0.000
+  llm_facts_no_grounding           0.900         0.100         0.000         0.000         0.000         0.000
+  covesec_final                    0.750         0.000         0.000         0.000         0.000         0.250
+  LLM fact error rate vs deterministic reference:
+   rate=0.000  is_admin=0.000  allowlisted=0.000  techniques_seen=0.000  chain_ordered=0.000  sqli_body=0.250  xss_uri=0.000
+  final status: {'certified': 44, 'abstain_conflict': 16, 'no_proof_abstain': 16, 'abstain_unverifiable': 4}
+  CoVE corrections: {'baseline_wrong->final_right': 35, 'baseline_right->final_wrong': 9}

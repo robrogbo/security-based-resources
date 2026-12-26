@@ -1,0 +1,43 @@
+
+===== 2026-11-26 14:54:23 =====
+
+--- Friday-02-03-2018_TrafficForML_CICFlowMeter.csv: raw label counts ---
+label
+Benign    762384
+Bot       286191
+
+--- Friday-16-02-2018_TrafficForML_CICFlowMeter.csv: raw label counts ---
+label
+DoS attacks-Hulk            461912
+Benign                      446772
+DoS attacks-SlowHTTPTest    139890
+Label                            1
+
+--- Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv: raw label counts ---
+label
+Benign           238037
+Infilteration     93063
+Label                25
+
+--- Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv: raw label counts ---
+label
+Benign                   996077
+DoS attacks-GoldenEye     41508
+DoS attacks-Slowloris     10990
+
+--- Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv: raw label counts ---
+label
+Benign            667626
+FTP-BruteForce    193360
+SSH-Bruteforce    187589
+
+--- Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv: raw label counts ---
+label
+DDOS attack-HOIC        686012
+Benign                  360833
+DDOS attack-LOIC-UDP      1730
+
+Kept 292720 flows after cleaning/capping; actions: {'ALLOW': 120000, 'BLOCK': 152720, 'ALERT': 20000}
+Groups: {'benign': 120000, 'botnet': 20000, 'dos': 92720, 'infiltration': 20000, 'bruteforce': 40000}
+design: 5500 | train/calib/val: 2750 1375 1375
+validation groups: {'infiltration': 125, 'dos': 750, 'botnet': 125, 'benign': 125, 'bruteforce': 250}

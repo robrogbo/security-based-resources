@@ -1,0 +1,14 @@
+\begin{table}[t]\centering\small
+\caption{Fault injection with the real Z3 backend: percent of faulty proof packages rejected by the derivation stage alone and by all three stages.}
+\label{tab:faults}
+\begin{tabular}{lrcc}
+\toprule
+Fault & $n$ & Derivation only & All stages\\
+\midrule
+Hallucinated fact (consistent derivation) & 600 & 0 & 100\\
+Wrong claimed action & 600 & 100 & 100\\
+Wrong cited rule & 600 & 100 & 100\\
+Weakened rule threshold & 70 & 0 & 100\\
+\bottomrule
+\end{tabular}
+\end{table}
